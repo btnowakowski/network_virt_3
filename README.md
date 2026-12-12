@@ -1,6 +1,6 @@
 # network_virt_3
 
-Sprawozdanie z ćwiczenia „Wdrożenie systemu Wazuh w środowisku Docker na Ubuntu Server”.
+Sprawozdanie z ćwiczenia „Wdrożenie systemu Wazuh w środowisku Docker na Ubuntu Server”
 
 ## Zawartość
 
