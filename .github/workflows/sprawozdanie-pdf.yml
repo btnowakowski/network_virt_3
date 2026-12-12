@@ -5,9 +5,17 @@ on:
     branches: [main]
     paths:
       - "sprawozdanie/**"
+      - "!sprawozdanie/sprawozdanie.pdf"
       - "requirements.txt"
       - ".github/workflows/sprawozdanie-pdf.yml"
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sprawozdanie-pdf
+  cancel-in-progress: true
 
 jobs:
   pdf:
@@ -29,6 +37,17 @@ jobs:
           done
       - name: Budowanie PDF
         run: ./sprawozdanie/generuj-pdf.sh
+      - name: Zapis PDF do repozytorium
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sprawozdanie/sprawozdanie.pdf
+          if git diff --cached --quiet; then
+            echo "PDF bez zmian"
+          else
+            git commit -m "Aktualizacja sprawozdanie.pdf"
+            git push
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: sprawozdanie-pdf

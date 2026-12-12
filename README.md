@@ -43,4 +43,6 @@ Skrypt nadpisuje `sprawozdanie/sprawozdanie.pdf`. Po każdej zmianie w pliku `.m
 
 ## Automatyczne budowanie
 
-Po każdym scaleniu zmian do gałęzi `main` GitHub Actions buduje PDF (plik `.github/workflows/sprawozdanie-pdf.yml`). Gotowy plik jest do pobrania na GitHubie: zakładka Actions -> ostatnie uruchomienie „Sprawozdanie PDF” -> Artifacts -> `sprawozdanie-pdf`.
+Po każdym scaleniu zmian do gałęzi `main` GitHub Actions buduje PDF (plik `.github/workflows/sprawozdanie-pdf.yml`) i zapisuje go w repozytorium jako `sprawozdanie/sprawozdanie.pdf`, zastępując poprzednią wersję. Wystarczy więc zmienić plik `.md`, a po chwili zrobić `git pull`, żeby mieć aktualny PDF.
+
+Nie commituj własnoręcznie zbudowanego PDF-a razem ze zmianami w `.md`, bo przy równoległej pracy kilku osób będzie powodował konflikty.
