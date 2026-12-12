@@ -1,0 +1,32 @@
+student@wazuh-srv:~$ curl -sk -u admin:*** "https://localhost:9200/wazuh-alerts-*/_search" ...   # alerty agent01 z etapu 7; bez SCA i rutynowych sudo/PAM (haslo pominiete)
+2026-12-12T13:32:22Z 001 agent01   5715 L3  sshd: authentication success. | srcip=10.0.2.2 dstuser=student
+2026-12-12T13:32:28Z 001 agent01   5715 L3  sshd: authentication success. | srcip=10.0.2.2 dstuser=student
+2026-12-12T13:32:38Z 001 agent01   5715 L3  sshd: authentication success. | srcip=10.0.2.2 dstuser=student
+2026-12-12T13:32:38Z 001 agent01   5901 L8  New group added to the system. | 
+2026-12-12T13:32:38Z 001 agent01   5902 L8  New user added to the system. | dstuser=testlab
+2026-12-12T13:32:38Z 001 agent01   5555 L3  PAM: User changed password. | dstuser=testlab
+2026-12-12T13:32:38Z 001 agent01   5503 L5  PAM: User login failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:32:40Z 001 agent01   5760 L5  sshd: authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:32:42Z 001 agent01   5760 L5  sshd: authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:32:46Z 001 agent01   5760 L5  sshd: authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:32:48Z 001 agent01   2502 L10 syslog: User missed the password more than one time | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:32:50Z 001 agent01   5503 L5  PAM: User login failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:32:52Z 001 agent01   5760 L5  sshd: authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:32:56Z 001 agent01   5760 L5  sshd: authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:32:58Z 001 agent01   5760 L5  sshd: authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:00Z 001 agent01   2502 L10 syslog: User missed the password more than one time | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:02Z 001 agent01   5503 L5  PAM: User login failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:04Z 001 agent01   5760 L5  sshd: authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:08Z 001 agent01   5763 L10 sshd: brute force trying to get access to the system. Authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:12Z 001 agent01   5760 L5  sshd: authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:12Z 001 agent01   2502 L10 syslog: User missed the password more than one time | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:14Z 001 agent01   5503 L5  PAM: User login failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:16Z 001 agent01   5760 L5  sshd: authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:20Z 001 agent01   5760 L5  sshd: authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:22Z 001 agent01   5760 L5  sshd: authentication failed. | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:24Z 001 agent01   2502 L10 syslog: User missed the password more than one time | srcip=127.0.0.1 dstuser=testlab
+2026-12-12T13:33:29Z 001 agent01    554 L5  File added to the system. | uname_after=root size_after=0 mode=realtime path=/opt/wazuh-lab/test.txt perm_after=rw-r--r-- event=added
+2026-12-12T13:33:30Z 001 agent01   5715 L3  sshd: authentication success. | srcip=10.0.2.2 dstuser=student
+2026-12-12T13:33:44Z 001 agent01    550 L7  Integrity checksum changed. | size_before=0 uname_after=root size_after=7 mode=realtime path=/opt/wazuh-lab/test.txt changed_attributes=['size', 'mtime', 'md5', 'sha1', 'sha256'] perm_after=rw-r--r-- event=modified
+2026-12-12T13:33:59Z 001 agent01    550 L7  Integrity checksum changed. | perm_before=rw-r--r-- uname_after=root size_after=7 mode=realtime path=/opt/wazuh-lab/test.txt changed_attributes=['permission'] perm_after=rw------- event=modified
+2026-12-12T13:34:14Z 001 agent01    553 L7  File deleted. | uname_after=root size_after=7 mode=realtime path=/opt/wazuh-lab/test.txt perm_after=rw------- event=deleted

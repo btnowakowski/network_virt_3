@@ -1,0 +1,2 @@
+# Generowanie sprawozdanie.pdf (dodatkowo potrzebny program pandoc, patrz README)
+weasyprint==68.1

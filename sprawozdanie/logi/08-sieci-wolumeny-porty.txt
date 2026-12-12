@@ -1,0 +1,195 @@
+student@wazuh-srv:~$ cd wazuh-docker/single-node
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker network ls
+NETWORK ID     NAME                  DRIVER    SCOPE
+51111bc9323d   bridge                bridge    local
+c6fe5ac29c54   host                  host      local
+2fb7c8999e93   none                  null      local
+d46beb24ca84   single-node_default   bridge    local
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker network inspect single-node_default
+[
+    {
+        "Name": "single-node_default",
+        "Id": "d46beb24ca848a7325c36e5c063413fb9150e71422f7d7c29758fd7bb605578f",
+        "Created": "2026-12-12T13:37:56.760006767+01:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "5a1fa9368ee1ad821e32fb11d30b9c0dd0f549fdc1bf85cde8dc2dd301dd5350",
+            "com.docker.compose.network": "default",
+            "com.docker.compose.project": "single-node",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "994b244e05138098468591221e55be1cccc77433e7d88e4bead7f1ec52773354": {
+                "Name": "single-node-wazuh.manager-1",
+                "EndpointID": "ecf94f2868a2fbc42905ceac119fc9958ffec1d76296f43b9f9740a7a977b59f",
+                "MacAddress": "ea:9b:25:f2:ff:d8",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "9d6f8d84c69fc83cb5d77960d4da1ad89aeeec2faaf0e1ffbfe64fb8eddc2310": {
+                "Name": "single-node-wazuh.dashboard-1",
+                "EndpointID": "c440a832d8b65b65e79dbac7651a19fe2a38875b1529b0c70a34ffeaf61d0cff",
+                "MacAddress": "52:c3:14:21:f2:45",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            },
+            "b466f2c95bc95c8bb03f97e9c356a696a670c4e31c63bc5b2cb5bcb40cbadcf6": {
+                "Name": "single-node-wazuh.indexer-1",
+                "EndpointID": "131d025bc440c0ea97867ddf6cc9e3effdf9d52ccd7da8593714316f68089ae9",
+                "MacAddress": "7a:e5:67:17:6f:d8",
+                "IPv4Address": "172.18.0.4/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 6,
+                        "DynamicIPsAvailable": 65530
+                    }
+                }
+            }
+        }
+    }
+]
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker volume ls
+DRIVER    VOLUME NAME
+local     single-node_filebeat_etc
+local     single-node_filebeat_var
+local     single-node_wazuh-dashboard-config
+local     single-node_wazuh-dashboard-custom
+local     single-node_wazuh-indexer-data
+local     single-node_wazuh_active_response
+local     single-node_wazuh_agentless
+local     single-node_wazuh_api_configuration
+local     single-node_wazuh_etc
+local     single-node_wazuh_integrations
+local     single-node_wazuh_logs
+local     single-node_wazuh_queue
+local     single-node_wazuh_var_multigroups
+local     single-node_wazuh_wodles
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker system df -v
+Images space usage:
+
+REPOSITORY                    TAG       IMAGE ID       CREATED         SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+wazuh/wazuh-manager           4.14.8    412f665c77af   2 months ago    2.66GB    253.9MB       2.411GB       1
+wazuh/wazuh-dashboard         4.14.8    dd338d22355e   2 months ago    2.17GB    253.9MB       1.914GB       1
+wazuh/wazuh-indexer           4.14.8    6a9c1e3827da   2 months ago    2.59GB    253.9MB       2.334GB       1
+hello-world                   latest    8c1bdbe92e92   8 months ago    22.6kB    0B            22.57kB       0
+wazuh/wazuh-certs-generator   0.0.4     369b4d58509a   11 months ago   467MB     0B            467.1MB       0
+
+Containers space usage:
+
+CONTAINER ID   IMAGE                          COMMAND                  LOCAL VOLUMES   SIZE      CREATED          STATUS          NAMES
+9d6f8d84c69f   wazuh/wazuh-dashboard:4.14.8   "/entrypoint.sh"         2               61.4kB    58 minutes ago   Up 12 minutes   single-node-wazuh.dashboard-1
+994b244e0513   wazuh/wazuh-manager:4.14.8     "/init"                  11              99MB      58 minutes ago   Up 12 minutes   single-node-wazuh.manager-1
+b466f2c95bc9   wazuh/wazuh-indexer:4.14.8     "/entrypoint.sh open…"   1               807kB     58 minutes ago   Up 12 minutes   single-node-wazuh.indexer-1
+
+Local Volumes space usage:
+
+VOLUME NAME                           LINKS     SIZE
+single-node_wazuh_logs                1         4.155MB
+single-node_wazuh-dashboard-custom    1         0B
+single-node_wazuh_active_response     1         900.2kB
+single-node_wazuh_etc                 1         2.831MB
+single-node_wazuh_queue               1         11.31GB
+single-node_wazuh_var_multigroups     1         0B
+single-node_wazuh_wodles              1         318.9kB
+single-node_filebeat_etc              1         483.1kB
+single-node_filebeat_var              1         55.8kB
+single-node_wazuh-dashboard-config    1         5.301kB
+single-node_wazuh-indexer-data        1         8.145MB
+single-node_wazuh_agentless           1         29.29kB
+single-node_wazuh_api_configuration   1         108kB
+single-node_wazuh_integrations        1         58.87kB
+
+Build cache usage: 0B
+
+CACHE ID   CACHE TYPE   SIZE      CREATED   LAST USED   USAGE     SHARED
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker compose ps
+NAME                            IMAGE                          COMMAND                  SERVICE           CREATED          STATUS          PORTS
+single-node-wazuh.dashboard-1   wazuh/wazuh-dashboard:4.14.8   "/entrypoint.sh"         wazuh.dashboard   58 minutes ago   Up 12 minutes   443/tcp, 0.0.0.0:443->5601/tcp, [::]:443->5601/tcp
+single-node-wazuh.indexer-1     wazuh/wazuh-indexer:4.14.8     "/entrypoint.sh open…"   wazuh.indexer     58 minutes ago   Up 12 minutes   0.0.0.0:9200->9200/tcp, [::]:9200->9200/tcp
+single-node-wazuh.manager-1     wazuh/wazuh-manager:4.14.8     "/init"                  wazuh.manager     58 minutes ago   Up 12 minutes   0.0.0.0:1514-1515->1514-1515/tcp, [::]:1514-1515->1514-1515/tcp, 0.0.0.0:514->514/udp, [::]:514->514/udp, 0.0.0.0:55000->55000/tcp, [::]:55000->55000/tcp, 1516/tcp
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo ss -tuln
+Netid State  Recv-Q Send-Q                   Local Address:Port  Peer Address:PortProcess
+udp   UNCONN 0      0                           127.0.0.54:53         0.0.0.0:*          
+udp   UNCONN 0      0                        127.0.0.53%lo:53         0.0.0.0:*          
+udp   UNCONN 0      0                     10.0.2.15%enp0s8:68         0.0.0.0:*          
+udp   UNCONN 0      0                              0.0.0.0:514        0.0.0.0:*          
+udp   UNCONN 0      0                                 [::]:514           [::]:*          
+udp   UNCONN 0      0      [fe80::a00:27ff:fea0:11]%enp0s9:546           [::]:*          
+tcp   LISTEN 0      4096                           0.0.0.0:9200       0.0.0.0:*          
+tcp   LISTEN 0      4096                           0.0.0.0:443        0.0.0.0:*          
+tcp   LISTEN 0      4096                        127.0.0.54:53         0.0.0.0:*          
+tcp   LISTEN 0      4096                           0.0.0.0:22         0.0.0.0:*          
+tcp   LISTEN 0      4096                           0.0.0.0:55000      0.0.0.0:*          
+tcp   LISTEN 0      4096                           0.0.0.0:1514       0.0.0.0:*          
+tcp   LISTEN 0      4096                           0.0.0.0:1515       0.0.0.0:*          
+tcp   LISTEN 0      4096                     127.0.0.53%lo:53         0.0.0.0:*          
+tcp   LISTEN 0      4096                              [::]:9200          [::]:*          
+tcp   LISTEN 0      4096                              [::]:443           [::]:*          
+tcp   LISTEN 0      4096                              [::]:22            [::]:*          
+tcp   LISTEN 0      4096                              [::]:55000         [::]:*          
+tcp   LISTEN 0      4096                              [::]:1514          [::]:*          
+tcp   LISTEN 0      4096                              [::]:1515          [::]:*          
+
+student@wazuh-srv:~/wazuh-docker/single-node$ grep -A22 "^volumes:" docker-compose.yml; grep -nE "^\s+- (wazuh|filebeat)[a-z_-]*:/" docker-compose.yml
+volumes:
+  wazuh_api_configuration:
+  wazuh_etc:
+  wazuh_logs:
+  wazuh_queue:
+  wazuh_var_multigroups:
+  wazuh_integrations:
+  wazuh_active_response:
+  wazuh_agentless:
+  wazuh_wodles:
+  filebeat_etc:
+  filebeat_var:
+  wazuh-indexer-data:
+  wazuh-dashboard-config:
+  wazuh-dashboard-custom:
+30:      - wazuh_api_configuration:/var/ossec/api/configuration
+31:      - wazuh_etc:/var/ossec/etc
+32:      - wazuh_logs:/var/ossec/logs
+33:      - wazuh_queue:/var/ossec/queue
+34:      - wazuh_var_multigroups:/var/ossec/var/multigroups
+35:      - wazuh_integrations:/var/ossec/integrations
+36:      - wazuh_active_response:/var/ossec/active-response/bin
+37:      - wazuh_agentless:/var/ossec/agentless
+38:      - wazuh_wodles:/var/ossec/wodles
+39:      - filebeat_etc:/etc/filebeat
+40:      - filebeat_var:/var/lib/filebeat
+62:      - wazuh-indexer-data:/var/lib/wazuh-indexer
+91:      - wazuh-dashboard-config:/usr/share/wazuh-dashboard/data/wazuh/config
+92:      - wazuh-dashboard-custom:/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom
+

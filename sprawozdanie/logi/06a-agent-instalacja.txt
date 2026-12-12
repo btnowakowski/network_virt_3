@@ -1,0 +1,122 @@
+student@agent01:~$ hostnamectl | grep -E "hostname|Operating|Kernel|Architecture"; nproc; free -h | head -2; ip -br addr
+ Static hostname: agent01
+Operating System: Ubuntu 24.04.5 LTS
+          Kernel: Linux 6.8.0-147-generic
+    Architecture: arm64
+1
+               total        used        free      shared  buff/cache   available
+Mem:           1.8Gi       233Mi       1.3Gi       4.8Mi       353Mi       1.6Gi
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s8           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fea0:20/64 fe80::a00:27ff:fea0:20/64 
+enp0s9           UP             192.168.56.20/24 fd88:c0b3:6229:8e56:a00:27ff:fea0:21/64 fe80::a00:27ff:fea0:21/64 
+
+student@agent01:~$ nc -zv 192.168.56.10 1514; nc -zv 192.168.56.10 1515
+Connection to 192.168.56.10 1514 port [tcp/*] succeeded!
+Connection to 192.168.56.10 1515 port [tcp/*] succeeded!
+
+student@agent01:~$ wget -nv https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.14.8-1_arm64.deb && sudo WAZUH_MANAGER='192.168.56.10' WAZUH_AGENT_NAME='agent01' dpkg -i ./wazuh-agent_4.14.8-1_arm64.deb
+2026-12-12 14:26:35 URL:https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.14.8-1_arm64.deb [7403744/7403744] -> "wazuh-agent_4.14.8-1_arm64.deb" [1]
+Selecting previously unselected package wazuh-agent.
+(Reading database ... 77748 files and directories currently installed.)
+Preparing to unpack .../wazuh-agent_4.14.8-1_arm64.deb ...
+Unpacking wazuh-agent (4.14.8-1) ...
+Setting up wazuh-agent (4.14.8-1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+
+student@agent01:~$ sudo systemctl daemon-reload
+
+student@agent01:~$ sudo systemctl enable --now wazuh-agent
+Created symlink /etc/systemd/system/multi-user.target.wants/wazuh-agent.service → /usr/lib/systemd/system/wazuh-agent.service.
+
+student@agent01:~$ sleep 20; sudo systemctl status wazuh-agent --no-pager
+● wazuh-agent.service - Wazuh agent
+     Loaded: loaded (/usr/lib/systemd/system/wazuh-agent.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-12 14:26:43 CET; 20s ago
+    Process: 2994 ExecStart=/usr/bin/env /var/ossec/bin/wazuh-control start (code=exited, status=0/SUCCESS)
+      Tasks: 32 (limit: 2106)
+     Memory: 262.0M (peak: 263.7M)
+        CPU: 2.499s
+     CGroup: /system.slice/wazuh-agent.service
+             ├─3018 /var/ossec/bin/wazuh-execd
+             ├─3055 /var/ossec/bin/wazuh-agentd
+             ├─3069 /var/ossec/bin/wazuh-syscheckd
+             ├─3081 /var/ossec/bin/wazuh-logcollector
+             └─3098 /var/ossec/bin/wazuh-modulesd
+
+Dec 12 14:26:36 agent01 systemd[1]: Starting wazuh-agent.service - Wazuh agent...
+Dec 12 14:26:36 agent01 env[2994]: Starting Wazuh v4.14.8...
+Dec 12 14:26:37 agent01 env[2994]: Started wazuh-execd...
+Dec 12 14:26:38 agent01 env[2994]: Started wazuh-agentd...
+Dec 12 14:26:39 agent01 env[2994]: Started wazuh-syscheckd...
+Dec 12 14:26:40 agent01 env[2994]: Started wazuh-logcollector...
+Dec 12 14:26:41 agent01 env[2994]: Started wazuh-modulesd...
+Dec 12 14:26:43 agent01 env[2994]: Completed.
+Dec 12 14:26:43 agent01 systemd[1]: Started wazuh-agent.service - Wazuh agent.
+
+student@agent01:~$ sudo tail -n 100 /var/ossec/logs/ossec.log
+2026/12/12 14:26:36 wazuh-execd: INFO: Started (pid: 3018).
+2026/12/12 14:26:37 wazuh-agentd: INFO: (1410): Reading authentication keys file.
+2026/12/12 14:26:37 wazuh-agentd: INFO: Using notify time: 20 and max time to reconnect: 60
+2026/12/12 14:26:37 wazuh-agentd: INFO: Version detected -> Linux |agent01 |6.8.0-147-generic |#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:39:52 UTC 2026 |aarch64 [Ubuntu|ubuntu: 24.04.5 LTS (Noble Numbat)] - Wazuh v4.14.8
+2026/12/12 14:26:37 wazuh-agentd: INFO: Started (pid: 3055).
+2026/12/12 14:26:37 wazuh-agentd: INFO: Requesting a key from server: 192.168.56.10
+2026/12/12 14:26:37 wazuh-agentd: INFO: No authentication password provided
+2026/12/12 14:26:37 wazuh-agentd: INFO: Using agent name as: agent01
+2026/12/12 14:26:37 wazuh-agentd: INFO: Waiting for server reply
+2026/12/12 14:26:37 wazuh-agentd: INFO: Valid key received
+2026/12/12 14:26:37 wazuh-agentd: INFO: Waiting 20 seconds before server connection
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: Started (pid: 3069).
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6003): Monitoring path: '/bin', with options 'size | permissions | owner | group | mtime | inode | hash_md5 | hash_sha1 | hash_sha256 | scheduled'.
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6003): Monitoring path: '/boot', with options 'size | permissions | owner | group | mtime | inode | hash_md5 | hash_sha1 | hash_sha256 | scheduled'.
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6003): Monitoring path: '/etc', with options 'size | permissions | owner | group | mtime | inode | hash_md5 | hash_sha1 | hash_sha256 | scheduled'.
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6003): Monitoring path: '/sbin', with options 'size | permissions | owner | group | mtime | inode | hash_md5 | hash_sha1 | hash_sha256 | scheduled'.
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6003): Monitoring path: '/usr/bin', with options 'size | permissions | owner | group | mtime | inode | hash_md5 | hash_sha1 | hash_sha256 | scheduled'.
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6003): Monitoring path: '/usr/sbin', with options 'size | permissions | owner | group | mtime | inode | hash_md5 | hash_sha1 | hash_sha256 | scheduled'.
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/mtab'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/hosts.deny'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/mail/statistics'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/random-seed'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/random.seed'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/adjtime'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/httpd/logs'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/utmpx'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/wtmpx'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/cups/certs'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/dumpdates'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/svc/volatile'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6207): Ignore 'file' sregex '.log$|.swp$'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6004): No diff for file: '/etc/ssl/private.key'
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6000): Starting daemon...
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6010): File integrity monitoring scan frequency: 43200 seconds
+2026/12/12 14:26:38 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+2026/12/12 14:26:39 wazuh-logcollector: INFO: Monitoring output of command(360): df -P
+2026/12/12 14:26:39 wazuh-logcollector: INFO: Monitoring full output of command(360): netstat -tulpn | sed 's/\([[:alnum:]]\+\)\ \+[[:digit:]]\+\ \+[[:digit:]]\+\ \+\(.*\):\([[:digit:]]*\)\ \+\([0-9\.\:\*]\+\).\+\ \([[:digit:]]*\/[[:alnum:]\-]*\).*/\1 \2 == \3 == \4 \5/' | sort -k 4 -g | sed 's/ == \(.*\) ==/:\1/' | sed 1,2d
+2026/12/12 14:26:39 wazuh-logcollector: INFO: Monitoring full output of command(360): last -n 20
+2026/12/12 14:26:39 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/ossec/logs/active-responses.log'.
+2026/12/12 14:26:39 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/dpkg.log'.
+2026/12/12 14:26:39 wazuh-logcollector: INFO: Started (pid: 3081).
+2026/12/12 14:26:40 wazuh-modulesd: INFO: Started (pid: 3098).
+2026/12/12 14:26:40 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+2026/12/12 14:26:40 wazuh-modulesd:ciscat: INFO: Module disabled. Exiting...
+2026/12/12 14:26:40 wazuh-modulesd:osquery: INFO: Module disabled. Exiting...
+2026/12/12 14:26:40 sca: INFO: Module started.
+2026/12/12 14:26:40 sca: INFO: Loaded policy '/var/ossec/ruleset/sca/cis_ubuntu24-04.yml'
+2026/12/12 14:26:40 wazuh-modulesd:control: INFO: Starting control thread.
+2026/12/12 14:26:40 sca: INFO: Starting Security Configuration Assessment scan.
+2026/12/12 14:26:40 wazuh-modulesd:syscollector: INFO: Module started.
+2026/12/12 14:26:40 wazuh-modulesd:syscollector: INFO: Starting evaluation.
+2026/12/12 14:26:40 sca: INFO: Starting evaluation of policy: '/var/ossec/ruleset/sca/cis_ubuntu24-04.yml'
+2026/12/12 14:26:41 wazuh-modulesd:syscollector: INFO: Evaluation finished.
+2026/12/12 14:26:41 wazuh-logcollector: INFO: (9203): Monitoring journal entries.
+2026/12/12 14:26:57 wazuh-agentd: INFO: (1410): Reading authentication keys file.
+2026/12/12 14:26:57 wazuh-agentd: INFO: Using AES as encryption method.
+2026/12/12 14:26:57 wazuh-agentd: INFO: Trying to connect to server ([192.168.56.10]:1514/tcp).
+2026/12/12 14:26:57 wazuh-agentd: INFO: (4102): Connected to the server ([192.168.56.10]:1514/tcp).
+2026/12/12 14:26:58 wazuh-syscheckd: INFO: Agent is now online. Process unlocked, continuing...
+2026/12/12 14:26:58 rootcheck: INFO: Starting rootcheck scan.
+2026/12/12 14:27:00 sca: INFO: Evaluation finished for policy '/var/ossec/ruleset/sca/cis_ubuntu24-04.yml'
+2026/12/12 14:27:00 sca: INFO: Security Configuration Assessment scan finished. Duration: 20 seconds.
+2026/12/12 14:27:00 wazuh-syscheckd: INFO: (6009): File integrity monitoring scan ended.
+2026/12/12 14:27:00 wazuh-syscheckd: INFO: FIM sync module started.
+2026/12/12 14:27:01 wazuh-modulesd: INFO: Agent is now online. Process unlocked, continuing...
+

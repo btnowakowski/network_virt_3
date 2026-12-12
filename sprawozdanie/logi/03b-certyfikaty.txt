@@ -1,0 +1,29 @@
+student@wazuh-srv:~$ cd wazuh-docker/single-node
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo ls -lah config/wazuh_indexer_ssl_certs/
+total 56K
+dr-x------ 2 root    root            4.0K Dec 12 13:38 .
+drwxrwxr-x 6 student student         4.0K Dec 12 13:38 ..
+-r-------- 1 student student         1.7K Dec 12 13:38 admin-key.pem
+-r-------- 1 student student         1.2K Dec 12 13:38 admin.pem
+-r-------- 1     999 systemd-journal 1.7K Dec 12 13:38 root-ca-manager.key
+-r-------- 1     999 systemd-journal 1.2K Dec 12 13:38 root-ca-manager.pem
+-r-------- 1 student student         1.7K Dec 12 13:38 root-ca.key
+-r-------- 1 student student         1.2K Dec 12 13:38 root-ca.pem
+-r-------- 1 student student         1.7K Dec 12 13:38 wazuh.dashboard-key.pem
+-r-------- 1 student student         1.3K Dec 12 13:38 wazuh.dashboard.pem
+-r-------- 1 student student         1.7K Dec 12 13:38 wazuh.indexer-key.pem
+-r-------- 1 student student         1.3K Dec 12 13:38 wazuh.indexer.pem
+-r-------- 1     999 systemd-journal 1.7K Dec 12 13:38 wazuh.manager-key.pem
+-r-------- 1     999 systemd-journal 1.3K Dec 12 13:38 wazuh.manager.pem
+
+student@wazuh-srv:~/wazuh-docker/single-node$ grep -E "image:|hostname:" docker-compose.yml generate-indexer-certs.yml
+docker-compose.yml:    image: wazuh/wazuh-manager:4.14.8
+docker-compose.yml:    hostname: wazuh.manager
+docker-compose.yml:    image: wazuh/wazuh-indexer:4.14.8
+docker-compose.yml:    hostname: wazuh.indexer
+docker-compose.yml:    image: wazuh/wazuh-dashboard:4.14.8
+docker-compose.yml:    hostname: wazuh.dashboard
+generate-indexer-certs.yml:    image: wazuh/wazuh-certs-generator:0.0.4
+generate-indexer-certs.yml:    hostname: wazuh-certs-generator
+

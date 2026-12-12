@@ -1,0 +1,39 @@
+student@agent01:~$ sudo useradd -m -s /bin/bash testlab
+
+student@agent01:~$ echo "testlab:<losowe haslo>" | sudo chpasswd        # haslo losowe, nigdzie nie zapisane
+passwd: password updated successfully
+
+student@agent01:~$ echo 'PasswordAuthentication yes' | sudo tee /etc/ssh/sshd_config.d/10-lab.conf
+PasswordAuthentication yes
+
+student@agent01:~$ sudo systemctl restart ssh
+
+student@agent01:~$ ssh testlab@localhost        # proba 1, trzy razy bledne haslo
+Permission denied, please try again.
+Permission denied, please try again.
+testlab@localhost: Permission denied (publickey,password).
+
+student@agent01:~$ ssh testlab@localhost        # proba 2, trzy razy bledne haslo
+Permission denied, please try again.
+Permission denied, please try again.
+testlab@localhost: Permission denied (publickey,password).
+
+student@agent01:~$ ssh testlab@localhost        # proba 3, trzy razy bledne haslo
+Permission denied, please try again.
+Permission denied, please try again.
+testlab@localhost: Permission denied (publickey,password).
+
+student@agent01:~$ ssh testlab@localhost        # proba 4, trzy razy bledne haslo
+Permission denied, please try again.
+Permission denied, please try again.
+testlab@localhost: Permission denied (publickey,password).
+
+student@agent01:~$ sudo journalctl -u ssh --since "-2min" --no-pager | grep -c "Failed password"
+12
+
+student@agent01:~$ sudo grep "Failed password" /var/log/auth.log | tail -4
+2026-12-12T13:33:15.991799+00:00 agent01 sshd[7124]: Failed password for testlab from 127.0.0.1 port 42176 ssh2
+2026-12-12T13:33:19.002309+00:00 agent01 sshd[7124]: Failed password for testlab from 127.0.0.1 port 42176 ssh2
+2026-12-12T13:33:21.682331+00:00 agent01 sshd[7124]: Failed password for testlab from 127.0.0.1 port 42176 ssh2
+2026-12-12T13:33:24.596801+00:00 agent01 sudo:  student : PWD=/home/student ; USER=root ; COMMAND=/usr/bin/grep 'Failed password' /var/log/auth.log
+

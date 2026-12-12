@@ -1,0 +1,21 @@
+student@agent01:~$ sudo mkdir -p /opt/wazuh-lab
+
+student@agent01:~$ sudo sed -i 's|<directories>/etc,/usr/bin,/usr/sbin</directories>|&\n    <directories realtime="yes" check_all="yes">/opt/wazuh-lab</directories>|' /var/ossec/etc/ossec.conf
+
+student@agent01:~$ sudo grep -n "<directories" /var/ossec/etc/ossec.conf
+114:    <directories>/etc,/usr/bin,/usr/sbin</directories>
+115:    <directories realtime="yes" check_all="yes">/opt/wazuh-lab</directories>
+116:    <directories>/bin,/sbin,/boot</directories>
+
+student@agent01:~$ sudo systemctl restart wazuh-agent
+student@agent01:~$ sudo grep -E "syscheckd" /var/ossec/logs/ossec.log | tail -6
+2026/12/12 14:27:46 wazuh-syscheckd: INFO: (6010): File integrity monitoring scan frequency: 43200 seconds
+2026/12/12 14:27:46 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+2026/12/12 14:27:47 wazuh-syscheckd: INFO: (6009): File integrity monitoring scan ended.
+2026/12/12 14:27:47 wazuh-syscheckd: INFO: FIM sync module started.
+2026/12/12 14:27:47 wazuh-syscheckd: INFO: (6012): Real-time file integrity monitoring started.
+2026/12/12 14:27:56 wazuh-syscheckd: INFO: netstat not available. Skipping port check.
+
+student@agent01:~$ systemctl is-active wazuh-agent
+active
+

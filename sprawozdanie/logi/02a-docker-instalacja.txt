@@ -1,0 +1,131 @@
+student@wazuh-srv:~$ sudo install -m 0755 -d /etc/apt/keyrings
+
+student@wazuh-srv:~$ sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+
+student@wazuh-srv:~$ sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+student@wazuh-srv:~$ sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null <<EOF ... EOF
+student@wazuh-srv:~$ cat /etc/apt/sources.list.d/docker.sources
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: noble
+Components: stable
+Architectures: arm64
+Signed-By: /etc/apt/keyrings/docker.asc
+
+student@wazuh-srv:~$ sudo apt update
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 https://download.docker.com/linux/ubuntu noble InRelease [48.5 kB]
+Get:2 https://download.docker.com/linux/ubuntu noble/stable arm64 Packages [74.4 kB]
+Hit:3 http://ports.ubuntu.com/ubuntu-ports noble InRelease
+Hit:4 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease
+Hit:5 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease
+Hit:6 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease
+Fetched 123 kB in 0s (338 kB/s)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+12 packages can be upgraded. Run 'apt list --upgradable' to see them.
+
+student@wazuh-srv:~$ sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  docker-ce-rootless-extras pigz
+Suggested packages:
+  cgroupfs-mount | cgroup-lite docker-model-plugin
+The following NEW packages will be installed:
+  containerd.io docker-buildx-plugin docker-ce docker-ce-cli
+  docker-ce-rootless-extras docker-compose-plugin pigz
+0 upgraded, 7 newly installed, 0 to remove and 12 not upgraded.
+Need to get 80.8 MB of archives.
+After this operation, 356 MB of additional disk space will be used.
+Get:1 https://download.docker.com/linux/ubuntu noble/stable arm64 containerd.io arm64 2.4.3-1~ubuntu.24.04~noble [19.6 MB]
+Get:2 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 pigz arm64 2.8-1 [60.7 kB]
+Get:3 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-ce-cli arm64 5:29.10.2-1~ubuntu.24.04~noble [7417 kB]
+Get:4 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-ce arm64 5:29.10.2-1~ubuntu.24.04~noble [21.4 MB]
+Get:5 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-buildx-plugin arm64 0.39.1-1~ubuntu.24.04~noble [15.4 MB]
+Get:6 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-ce-rootless-extras arm64 5:29.10.2-1~ubuntu.24.04~noble [9698 kB]
+Get:7 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-compose-plugin arm64 5.8.1-1~ubuntu.24.04~noble [7251 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 80.8 MB in 1s (89.8 MB/s)
+Selecting previously unselected package containerd.io.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 112388 files and directories currently installed.)
+Preparing to unpack .../0-containerd.io_2.4.3-1~ubuntu.24.04~noble_arm64.deb ...
+Unpacking containerd.io (2.4.3-1~ubuntu.24.04~noble) ...
+Selecting previously unselected package docker-ce-cli.
+Preparing to unpack .../1-docker-ce-cli_5%3a29.10.2-1~ubuntu.24.04~noble_arm64.deb ...
+Unpacking docker-ce-cli (5:29.10.2-1~ubuntu.24.04~noble) ...
+Selecting previously unselected package docker-ce.
+Preparing to unpack .../2-docker-ce_5%3a29.10.2-1~ubuntu.24.04~noble_arm64.deb ...
+Unpacking docker-ce (5:29.10.2-1~ubuntu.24.04~noble) ...
+Selecting previously unselected package pigz.
+Preparing to unpack .../3-pigz_2.8-1_arm64.deb ...
+Unpacking pigz (2.8-1) ...
+Selecting previously unselected package docker-buildx-plugin.
+Preparing to unpack .../4-docker-buildx-plugin_0.39.1-1~ubuntu.24.04~noble_arm64.deb ...
+Unpacking docker-buildx-plugin (0.39.1-1~ubuntu.24.04~noble) ...
+Selecting previously unselected package docker-ce-rootless-extras.
+Preparing to unpack .../5-docker-ce-rootless-extras_5%3a29.10.2-1~ubuntu.24.04~noble_arm64.deb ...
+Unpacking docker-ce-rootless-extras (5:29.10.2-1~ubuntu.24.04~noble) ...
+Selecting previously unselected package docker-compose-plugin.
+Preparing to unpack .../6-docker-compose-plugin_5.8.1-1~ubuntu.24.04~noble_arm64.deb ...
+Unpacking docker-compose-plugin (5.8.1-1~ubuntu.24.04~noble) ...
+Setting up docker-buildx-plugin (0.39.1-1~ubuntu.24.04~noble) ...
+Setting up containerd.io (2.4.3-1~ubuntu.24.04~noble) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/containerd.service → /usr/lib/systemd/system/containerd.service.
+Setting up docker-compose-plugin (5.8.1-1~ubuntu.24.04~noble) ...
+Setting up docker-ce-cli (5:29.10.2-1~ubuntu.24.04~noble) ...
+Setting up pigz (2.8-1) ...
+Setting up docker-ce-rootless-extras (5:29.10.2-1~ubuntu.24.04~noble) ...
+Setting up docker-ce (5:29.10.2-1~ubuntu.24.04~noble) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /usr/lib/systemd/system/docker.service.
+Created symlink /etc/systemd/system/sockets.target.wants/docker.socket → /usr/lib/systemd/system/docker.socket.
+Processing triggers for man-db (2.12.0-4build2) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+
+The processor microcode seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart getty@tty1.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ student @ user manager service: systemd[1305]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Pending kernel upgrade
+----------------------
+
+Newer kernel available
+
+The currently running kernel version is 6.8.0-147-generic which is not the 
+expected kernel version 6.8.0-155-generic.
+
+Restarting the system to load the new kernel will not be handled automatically, 
+so you should consider rebooting.
+
+

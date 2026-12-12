@@ -1,0 +1,127 @@
+student@wazuh-srv:~$ git clone https://github.com/wazuh/wazuh-docker.git -b v4.14.8
+Cloning into 'wazuh-docker'...
+Note: switching to '5f5951b795578cb0844f4601b66df890860c20f3'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+
+student@wazuh-srv:~$ cd wazuh-docker/single-node
+
+student@wazuh-srv:~/wazuh-docker/single-node$ ls -lah
+total 28K
+drwxrwxr-x  3 student student 4.0K Dec 12 13:37 .
+drwxrwxr-x 11 student student 4.0K Dec 12 13:37 ..
+-rw-rw-r--  1 student student  868 Dec 12 13:37 README.md
+drwxrwxr-x  5 student student 4.0K Dec 12 13:37 config
+-rw-rw-r--  1 student student 4.3K Dec 12 13:37 docker-compose.yml
+-rw-rw-r--  1 student student  326 Dec 12 13:37 generate-indexer-certs.yml
+
+student@wazuh-srv:~/wazuh-docker/single-node$ ls -lah config
+total 24K
+drwxrwxr-x 5 student student 4.0K Dec 12 13:37 .
+drwxrwxr-x 3 student student 4.0K Dec 12 13:37 ..
+-rwxrwxr-x 1 student student  332 Dec 12 13:37 certs.yml
+drwxrwxr-x 2 student student 4.0K Dec 12 13:37 wazuh_cluster
+drwxrwxr-x 2 student student 4.0K Dec 12 13:37 wazuh_dashboard
+drwxrwxr-x 2 student student 4.0K Dec 12 13:37 wazuh_indexer
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker compose config --quiet; echo $?
+0
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker compose -f generate-indexer-certs.yml run --rm generator
+ Network single-node_default Creating 
+ Network single-node_default Created 
+ Image wazuh/wazuh-certs-generator:0.0.4 Pulling 
+ cf48939c4ae7 Pulling fs layer 0B
+ df36708a1273 Pulling fs layer 0B
+ af29264b534e Pulling fs layer 0B
+ 2de128a65b40 Pulling fs layer 0B
+ 2de128a65b40 Downloading 1.049MB
+ cf48939c4ae7 Download complete 0B
+ df36708a1273 Download complete 0B
+ 2de128a65b40 Downloading 11.53MB
+ 2de128a65b40 Downloading 20.97MB
+ 2de128a65b40 Downloading 32.51MB
+ 2de128a65b40 Downloading 43.96MB
+ 2de128a65b40 Downloading 52.87MB
+ 2de128a65b40 Download complete 0B
+ 2de128a65b40 Extracting 1B
+ 2de128a65b40 Extracting 1B
+ 2de128a65b40 Extracting 1B
+ af29264b534e Downloading 1.049MB
+ 2de128a65b40 Extracting 1B
+ 4723cdfb8dca Download complete 0B
+ af29264b534e Downloading 3.146MB
+ 2de128a65b40 Extracting 1B
+ af29264b534e Downloading 6.291MB
+ 2de128a65b40 Extracting 1B
+ af29264b534e Downloading 10.49MB
+ 2de128a65b40 Extracting 1B
+ af29264b534e Downloading 13.63MB
+ 2de128a65b40 Extracting 1B
+ af29264b534e Downloading 17.83MB
+ 2de128a65b40 Extracting 1B
+ af29264b534e Downloading 23.07MB
+ 2de128a65b40 Extracting 1B
+ af29264b534e Downloading 27.26MB
+ 2de128a65b40 Pull complete 0B
+ af29264b534e Downloading 32.51MB
+ af29264b534e Downloading 34.6MB
+ af29264b534e Downloading 38.8MB
+ af29264b534e Downloading 44.04MB
+ af29264b534e Downloading 47.19MB
+ af29264b534e Downloading 52.43MB
+ af29264b534e Downloading 56.62MB
+ af29264b534e Downloading 60.82MB
+ af29264b534e Downloading 65.01MB
+ af29264b534e Downloading 67.11MB
+ af29264b534e Downloading 68.16MB
+ af29264b534e Downloading 76.55MB
+ af29264b534e Downloading 80.74MB
+ af29264b534e Downloading 83.89MB
+ af29264b534e Downloading 91.23MB
+ af29264b534e Downloading 93.68MB
+ af29264b534e Download complete 0B
+ af29264b534e Extracting 1B
+ af29264b534e Extracting 1B
+ af29264b534e Extracting 1B
+ af29264b534e Extracting 1B
+ af29264b534e Extracting 1B
+ af29264b534e Extracting 1B
+ cf48939c4ae7 Pull complete 0B
+ df36708a1273 Pull complete 0B
+ af29264b534e Pull complete 0B
+ Image wazuh/wazuh-certs-generator:0.0.4 Pulled 
+ Container single-node-generator-run-865f94d11dbf Creating 
+ Container single-node-generator-run-865f94d11dbf Created 
+Checking https://packages.wazuh.com/4.14/wazuh-certs-tool.sh ...
+Downloaded wazuh-certs-tool.sh from https://packages.wazuh.com/4.14/
+12/12/2026 12:38:02 INFO: Verbose logging redirected to //wazuh-certificates-tool.log
+12/12/2026 12:38:02 INFO: Generating the root certificate.
+12/12/2026 12:38:02 INFO: Generating Admin certificates.
+12/12/2026 12:38:02 INFO: Admin certificates created.
+12/12/2026 12:38:02 INFO: Generating Wazuh indexer certificates.
+12/12/2026 12:38:03 INFO: Wazuh indexer certificates created.
+12/12/2026 12:38:03 INFO: Generating Filebeat certificates.
+12/12/2026 12:38:03 INFO: Wazuh Filebeat certificates created.
+12/12/2026 12:38:03 INFO: Generating Wazuh dashboard certificates.
+12/12/2026 12:38:03 INFO: Wazuh dashboard certificates created.
+/wazuh-certs-tool.sh: line 641: find: command not found
+Moving created certificates to the destination directory
+Changing certificate permissions
+Setting UID indexer and dashboard
+Setting UID for wazuh manager and worker
+

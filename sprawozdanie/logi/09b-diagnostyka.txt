@@ -1,0 +1,283 @@
+student@wazuh-srv:~$ cd wazuh-docker/single-node
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker compose ps
+NAME                            IMAGE                          COMMAND                  SERVICE           CREATED              STATUS              PORTS
+single-node-wazuh.dashboard-1   wazuh/wazuh-dashboard:4.14.8   "/entrypoint.sh"         wazuh.dashboard   About a minute ago   Up About a minute   443/tcp, 0.0.0.0:443->5601/tcp, [::]:443->5601/tcp
+single-node-wazuh.indexer-1     wazuh/wazuh-indexer:4.14.8     "/entrypoint.sh open…"   wazuh.indexer     About a minute ago   Up About a minute   0.0.0.0:9200->9200/tcp, [::]:9200->9200/tcp
+single-node-wazuh.manager-1     wazuh/wazuh-manager:4.14.8     "/init"                  wazuh.manager     About a minute ago   Up About a minute   0.0.0.0:1514-1515->1514-1515/tcp, [::]:1514-1515->1514-1515/tcp, 0.0.0.0:514->514/udp, [::]:514->514/udp, 0.0.0.0:55000->55000/tcp, [::]:55000->55000/tcp, 1516/tcp
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker stats --no-stream
+CONTAINER ID   NAME                            CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
+e1d93a3b149d   single-node-wazuh.dashboard-1   0.11%     178.3MiB / 7.608GiB   2.29%     99.7kB / 189kB   999kB / 12.3kB   12
+6949d2f84bf8   single-node-wazuh.manager-1     0.85%     415.9MiB / 7.608GiB   5.34%     255kB / 545kB    175MB / 111MB    246
+d6b52fa135d5   single-node-wazuh.indexer-1     2.27%     1.395GiB / 7.608GiB   18.34%    534kB / 242kB    7.39MB / 5.4MB   88
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker compose logs --tail=100
+wazuh.manager-1  | Updating /etc/filebeat/wazuh-template.json
+wazuh.manager-1  | Updating /etc/filebeat/filebeat.yml
+wazuh.manager-1  | find: '/proc/397/task/397/fd/6': No such file or directory
+wazuh.manager-1  | find: '/proc/397/task/397/fdinfo/6': No such file or directory
+wazuh.manager-1  | find: '/proc/397/fd/5': No such file or directory
+wazuh.manager-1  | find: '/proc/397/fdinfo/5': No such file or directory
+wazuh.manager-1  | find: '/proc/398/task/398/fd/6': No such file or directory
+wazuh.manager-1  | find: '/proc/398/task/398/fdinfo/6': No such file or directory
+wazuh.indexer-1  | [2026-12-12T13:37:44,871][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-users-wazuh.manager/ikAFwiALTlyORBmd6jh_yA]
+wazuh.indexer-1  | [2026-12-12T13:37:44,875][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-browser-extensions-wazuh.manager/B9nYUB-9R1iCYkET5xJiSw]
+wazuh.indexer-1  | [2026-12-12T13:37:44,879][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-networks-wazuh.manager/bfYkcx64T9qHpUsMXbSWnA]
+wazuh.indexer-1  | [2026-12-12T13:37:44,933][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-ports-wazuh.manager/Zxv_uRZcS5qnyh9geBvITg]
+wazuh.indexer-1  | [2026-12-12T13:37:44,936][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-hardware-wazuh.manager/-PicUXxxS9yYfif7w8lzVg]
+wazuh.indexer-1  | [2026-12-12T13:37:44,940][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-protocols-wazuh.manager/8XO8pbvVRqK9gtRubYdXkg]
+wazuh.indexer-1  | [2026-12-12T13:37:44,942][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-hotfixes-wazuh.manager/xsIlO_WcRJiXDr6o07hr1g]
+wazuh.indexer-1  | [2026-12-12T13:37:45,004][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-processes-wazuh.manager/g8jTSjwwRVSwWZ39uXnvHw]
+wazuh.indexer-1  | [2026-12-12T13:37:45,006][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-packages-wazuh.manager/UjHk12dqQbmpL8PNQxzr8Q]
+wazuh.indexer-1  | [2026-12-12T13:37:45,009][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-system-wazuh.manager/JT5y9mG8TJy75fXExZuS1Q]
+wazuh.indexer-1  | [2026-12-12T13:37:45,010][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-vulnerabilities-wazuh.manager/th1kPDegRQuaXp61iZrUhQ]
+wazuh.indexer-1  | [2026-12-12T13:37:45,046][INFO ][o.o.c.r.a.AllocationService] [wazuh.indexer] Cluster health status changed from [RED] to [GREEN] (reason: [shards started [[wazuh-states-vulnerabilities-wazuh.manager][0], [wazuh-states-inventory-packages-wazuh.manager][0], [wazuh-states-inventory-processes-wazuh.manager][0]]]).
+wazuh.indexer-1  | [2026-12-12T13:37:45,354][INFO ][o.o.s.c.ConfigurationRepository] [wazuh.indexer] Index .opendistro_security already exists
+wazuh.indexer-1  | [2026-12-12T13:37:45,354][INFO ][o.o.s.c.ConfigurationRepository] [wazuh.indexer] Node started, try to initialize it. Wait for at least yellow cluster state....
+wazuh.indexer-1  | [2026-12-12T13:37:45,360][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Will update 'config' with /usr/share/wazuh-indexer/config/opensearch-security/config.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+wazuh.indexer-1  | [2026-12-12T13:37:45,411][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Index .opendistro_security already contains doc with id config, skipping update.
+wazuh.indexer-1  | [2026-12-12T13:37:45,412][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Will update 'roles' with /usr/share/wazuh-indexer/config/opensearch-security/roles.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+wazuh.indexer-1  | [2026-12-12T13:37:45,417][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Index .opendistro_security already contains doc with id roles, skipping update.
+wazuh.manager-1  | find: '/proc/398/fd/5': No such file or directory
+wazuh.indexer-1  | [2026-12-12T13:37:45,418][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Will update 'rolesmapping' with /usr/share/wazuh-indexer/config/opensearch-security/roles_mapping.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+wazuh.indexer-1  | [2026-12-12T13:37:45,423][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Index .opendistro_security already contains doc with id rolesmapping, skipping update.
+wazuh.indexer-1  | [2026-12-12T13:37:45,423][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Will update 'internalusers' with /usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+wazuh.indexer-1  | [2026-12-12T13:37:45,429][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Index .opendistro_security already contains doc with id internalusers, skipping update.
+wazuh.indexer-1  | [2026-12-12T13:37:45,429][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Will update 'actiongroups' with /usr/share/wazuh-indexer/config/opensearch-security/action_groups.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+wazuh.indexer-1  | [2026-12-12T13:37:45,438][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Index .opendistro_security already contains doc with id actiongroups, skipping update.
+wazuh.indexer-1  | [2026-12-12T13:37:45,438][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Will update 'tenants' with /usr/share/wazuh-indexer/config/opensearch-security/tenants.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+wazuh.indexer-1  | [2026-12-12T13:37:45,442][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Index .opendistro_security already contains doc with id tenants, skipping update.
+wazuh.indexer-1  | [2026-12-12T13:37:45,442][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Will update 'nodesdn' with /usr/share/wazuh-indexer/config/opensearch-security/nodes_dn.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=true
+wazuh.indexer-1  | [2026-12-12T13:37:45,445][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Index .opendistro_security already contains doc with id nodesdn, skipping update.
+wazuh.indexer-1  | [2026-12-12T13:37:45,445][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Will update 'whitelist' with /usr/share/wazuh-indexer/config/opensearch-security/whitelist.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=true
+wazuh.indexer-1  | [2026-12-12T13:37:45,448][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Index .opendistro_security already contains doc with id whitelist, skipping update.
+wazuh.indexer-1  | [2026-12-12T13:37:45,448][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Will update 'allowlist' with /usr/share/wazuh-indexer/config/opensearch-security/allowlist.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=true
+wazuh.indexer-1  | [2026-12-12T13:37:45,452][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Index .opendistro_security already contains doc with id allowlist, skipping update.
+wazuh.indexer-1  | [2026-12-12T13:37:45,453][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Will update 'audit' with /usr/share/wazuh-indexer/config/opensearch-security/audit.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+wazuh.indexer-1  | [2026-12-12T13:37:45,471][INFO ][o.o.s.s.ConfigHelper     ] [wazuh.indexer] Index .opendistro_security already contains doc with id audit, skipping update.
+wazuh.indexer-1  | [2026-12-12T13:37:45,641][INFO ][stdout                   ] [wazuh.indexer] [FINE] No subscribers registered for event class org.opensearch.security.securityconf.DynamicConfigFactory$NodesDnModelImpl
+wazuh.indexer-1  | [2026-12-12T13:37:45,645][INFO ][stdout                   ] [wazuh.indexer] [FINE] No subscribers registered for event class org.greenrobot.eventbus.NoSubscriberEvent
+wazuh.indexer-1  | [2026-12-12T13:37:45,645][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing on REST API is enabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,646][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] [AUTHENTICATED, GRANTED_PRIVILEGES] are excluded from REST API auditing.
+wazuh.indexer-1  | [2026-12-12T13:37:45,652][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing on Transport API is enabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,652][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] [AUTHENTICATED, GRANTED_PRIVILEGES] are excluded from Transport API auditing.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing of request body is enabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Bulk requests resolution is disabled during request auditing.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Index resolution is enabled during request auditing.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Sensitive headers exclusion from auditing is enabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing requests from kibanaserver users is disabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing request headers <NONE> is disabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing request url params <NONE> is disabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing of external configuration is disabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing of internal configuration is enabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing only metadata information for read request is enabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing will watch {} for read requests.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing read operation requests from kibanaserver users is disabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing only metadata information for write request is enabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing diffs for write requests is disabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing write operation requests from kibanaserver users is disabled.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Auditing will watch <NONE> for write requests.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] .opendistro_security is used as internal security index.
+wazuh.indexer-1  | [2026-12-12T13:37:45,654][INFO ][o.o.s.a.i.AuditLogImpl   ] [wazuh.indexer] Internal index used for posting audit logs is null
+wazuh.indexer-1  | [2026-12-12T13:37:45,655][INFO ][o.o.s.c.ConfigurationRepository] [wazuh.indexer] Hot-reloading of audit configuration is enabled
+wazuh.indexer-1  | [2026-12-12T13:37:45,655][INFO ][o.o.s.c.ConfigurationRepository] [wazuh.indexer] Node 'wazuh.indexer' initialized
+wazuh.indexer-1  | [2026-12-12T13:37:46,111][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-4ajqtqlgt0gyhkl-jwgwrw/kTDaYXYcQQ-H7vCn_31TmA]
+wazuh.indexer-1  | [2026-12-12T13:37:46,120][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-packages-wazuh.manager_template] for index patterns [wazuh-states-inventory-packages*]
+wazuh.indexer-1  | [2026-12-12T13:37:46,152][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-yq6dk-ggrqckg-wv-cmavw/3AMEi-guSzG9ovuI7aGZRQ]
+wazuh.indexer-1  | [2026-12-12T13:37:46,154][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-vulnerabilities-wazuh.manager_template] for index patterns [wazuh-states-vulnerabilities-*]
+wazuh.indexer-1  | [2026-12-12T13:37:46,186][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-nitfbloethe3ciwgjfdt7q/_mupC6OjRb2rnqVvvG2-xg]
+wazuh.indexer-1    | [2026-12-12T13:37:46,188][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-system-wazuh.manager_template] for index patterns [wazuh-states-inventory-system*]
+wazuh.indexer-1    | [2026-12-12T13:37:46,228][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-vjydnyefqrw_whxxztbzcw/SXmTeSlHSvqLDkmOOxJKlQ]
+wazuh.dashboard-1  | Created OpenSearch Dashboards keystore in /usr/share/wazuh-dashboard/config/opensearch_dashboards.keystore
+wazuh.manager-1  | find: '/proc/398/fdinfo/5': No such file or directory
+wazuh.dashboard-1  | Wazuh APP already configured
+wazuh.manager-1    | Identified Wazuh configuration files to mount...
+wazuh.manager-1    | find: '/proc/399/task/399/fd/6': No such file or directory
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:40Z","tags":["info","plugins-service"],"pid":54,"message":"Plugin \"applicationConfig\" is disabled."}
+wazuh.manager-1    | find: '/proc/399/task/399/fdinfo/6': No such file or directory
+wazuh.manager-1    | find: '/proc/399/fd/5': No such file or directory
+wazuh.indexer-1    | [2026-12-12T13:37:46,242][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-ports-wazuh.manager_template] for index patterns [wazuh-states-inventory-ports*]
+wazuh.manager-1    | find: '/proc/399/fdinfo/5': No such file or directory
+wazuh.manager-1    | '/wazuh-config-mount/etc/ossec.conf' -> '/var/ossec/etc/ossec.conf'
+wazuh.manager-1    | [cont-init.d] 0-wazuh-init: exited 0.
+wazuh.manager-1    | [cont-init.d] 1-config-filebeat: executing... 
+wazuh.manager-1    | Customize Elasticsearch output IP
+wazuh.manager-1    | Configuring username.
+wazuh.manager-1    | Configuring password.
+wazuh.manager-1    | Configuring SSL verification mode.
+wazuh.manager-1    | Configuring Certificate Authorities.
+wazuh.manager-1    | Configuring SSL Certificate.
+wazuh.manager-1    | Configuring SSL Key.
+wazuh.manager-1    | [cont-init.d] 1-config-filebeat: exited 0.
+wazuh.manager-1    | [cont-init.d] 2-manager: executing... 
+wazuh.manager-1    | Configuring password.
+wazuh.manager-1    | 2026/12/12 13:37:40 wazuh-modulesd:router: INFO: Loaded router module.
+wazuh.manager-1    | 2026/12/12 13:37:40 wazuh-modulesd:content_manager: INFO: Loaded content_manager module.
+wazuh.manager-1    | 2026/12/12 13:37:40 wazuh-modulesd:inventory-harvester: INFO: Loaded Inventory harvester module.
+wazuh.manager-1    | Starting Wazuh v4.14.8...
+wazuh.manager-1    | Started wazuh-apid...
+wazuh.manager-1    | Started wazuh-csyslogd...
+wazuh.manager-1    | 2026/12/12 13:37:41 wazuh-integratord: INFO: Remote integrations not configured. Clean exit.
+wazuh.manager-1    | Started wazuh-integratord...
+wazuh.manager-1    | Started wazuh-agentlessd...
+wazuh.manager-1    | Started wazuh-authd...
+wazuh.manager-1    | Started wazuh-db...
+wazuh.manager-1    | Started wazuh-execd...
+wazuh.manager-1    | Started wazuh-analysisd...
+wazuh.manager-1    | Started wazuh-syscheckd...
+wazuh.manager-1    | Started wazuh-remoted...
+wazuh.manager-1    | Started wazuh-logcollector...
+wazuh.manager-1    | Started wazuh-monitord...
+wazuh.manager-1    | 2026/12/12 13:37:45 wazuh-modulesd:router: INFO: Loaded router module.
+wazuh.manager-1    | 2026/12/12 13:37:45 wazuh-modulesd:content_manager: INFO: Loaded content_manager module.
+wazuh.manager-1    | 2026/12/12 13:37:45 wazuh-modulesd:inventory-harvester: INFO: Loaded Inventory harvester module.
+wazuh.manager-1    | Started wazuh-modulesd...
+wazuh.manager-1    | Completed.
+wazuh.manager-1    | [cont-init.d] 2-manager: exited 0.
+wazuh.manager-1    | [cont-init.d] done.
+wazuh.manager-1    | [services.d] starting services
+wazuh.manager-1    | starting Filebeat
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:40Z","tags":["info","plugins-service"],"pid":54,"message":"Plugin \"cspHandler\" is disabled."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:40Z","tags":["info","plugins-service"],"pid":54,"message":"Plugin \"dataSource\" is disabled."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:40Z","tags":["info","plugins-service"],"pid":54,"message":"Plugin \"visTypeXy\" is disabled."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:40Z","tags":["info","plugins-service"],"pid":54,"message":"Plugin \"workspace\" is disabled."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:40Z","tags":["warning","config","deprecation"],"pid":54,"message":"\"opensearch.requestHeadersWhitelist\" is deprecated and has been replaced by \"opensearch.requestHeadersAllowlist\""}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:40Z","tags":["info","dynamic-config-service"],"pid":54,"message":"registering middleware to inject context to AsyncLocalStorage"}
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:40Z","tags":["info","plugins-system"],"pid":54,"message":"Setting up [51] plugins: [usageCollection,opensearchDashboardsUsageCollection,opensearchDashboardsLegacy,mapsLegacy,share,opensearchUiShared,legacyExport,embeddable,expressions,data,savedObjects,queryEnhancements,home,dashboard,visualizations,visTypeVega,visTypeTimeline,visTypeTable,visTypeMarkdown,visBuilder,visAugmenter,tileMap,regionMap,inputControlVis,ganttChartDashboards,visualize,apmOss,management,indexPatternManagement,dataSourceManagement,reportsDashboards,indexManagementDashboards,customImportMapDashboards,anomalyDetectionDashboards,alertingDashboards,notificationsDashboards,console,advancedSettings,dataExplorer,charts,visTypeVislib,visTypeTimeseries,visTypeTagcloud,visTypeMetric,discover,savedObjectsManagement,securityDashboards,wazuhCore,wazuhCheckUpdates,wazuh,bfetch]"}
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:40Z","tags":["info","plugins","queryEnhancements"],"pid":54,"message":"queryEnhancements: Setup complete"}
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.manager-1    | 2026/12/12 13:37:46 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-ports-wazuh.manager.
+wazuh.manager-1    | 2026/12/12 13:37:46 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+wazuh.manager-1    | 2026/12/12 13:37:46 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-interfaces-wazuh.manager.
+wazuh.manager-1    | 2026/12/12 13:37:46 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-networks-wazuh.manager.
+wazuh.manager-1    | 2026/12/12 13:37:46 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-hotfixes-wazuh.manager.
+wazuh.manager-1    | 2026/12/12 13:37:46 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-groups-wazuh.manager.
+wazuh.manager-1    | 2026/12/12 13:37:46 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-browser-extensions-wazuh.manager.
+wazuh.manager-1    | 2026/12/12 13:37:46 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-processes-wazuh.manager.
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.indexer-1    | [2026-12-12T13:37:46,303][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-xcqvhgcjra-87hfvilgt3q/FYFp066USta07qsst3pOzw]
+wazuh.indexer-1    | [2026-12-12T13:37:46,305][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-hardware-wazuh.manager_template] for index patterns [wazuh-states-inventory-hardware*]
+wazuh.manager-1    | 2026/12/12 13:37:46 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-users-wazuh.manager.
+wazuh.indexer-1    | [2026-12-12T13:37:46,336][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-xyp2oiqgsxqsemmlpv0flw/natsyAoLSnaLetrwe8yRqA]
+wazuh.manager-1    | 2026/12/12 13:37:46 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-services-wazuh.manager.
+wazuh.indexer-1    | [2026-12-12T13:37:46,344][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-protocols-wazuh.manager_template] for index patterns [wazuh-states-inventory-protocols*]
+wazuh.manager-1    | [services.d] done.
+wazuh.indexer-1    | [2026-12-12T13:37:46,368][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-ffcd1udrqcaznap8slwdxw/bdzurOjVQv-QmznhV-H7Hg]
+wazuh.manager-1    | 2026-12-12T13:37:48.529Z	INFO	instance/beat.go:645	Home path: [/usr/share/filebeat] Config path: [/etc/filebeat] Data path: [/var/lib/filebeat] Logs path: [/var/log/filebeat]
+wazuh.manager-1    | 2026-12-12T13:37:48.530Z	INFO	instance/beat.go:653	Beat ID: c12c79ec-eaf3-4a2b-877f-6c87a706f58f
+wazuh.indexer-1    | [2026-12-12T13:37:46,374][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-interfaces-wazuh.manager_template] for index patterns [wazuh-states-inventory-interfaces*]
+wazuh.manager-1    | 2026-12-12T13:37:48.530Z	WARN	[seccomp]	seccomp/seccomp.go:119	Syscall filter could not be installederrorfailed to assemble policy: unsupported arch: arm64seccomp_filter{true tsync {allow [{[rseq] allow <nil>}] <nil>}}
+wazuh.indexer-1    | [2026-12-12T13:37:46,412][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-pra0qa1gt6w1jj4rzhw74a/4AxxqXikRfmbhTA27sivEQ]
+wazuh.manager-1    | 2026-12-12T13:37:48.530Z	INFO	[beat]	instance/beat.go:981	Beat info	{"system_info": {"beat": {"path": {"config": "/etc/filebeat", "data": "/var/lib/filebeat", "home": "/usr/share/filebeat", "logs": "/var/log/filebeat"}, "type": "filebeat", "uuid": "c12c79ec-eaf3-4a2b-877f-6c87a706f58f"}}}
+wazuh.manager-1    | 2026-12-12T13:37:48.530Z	INFO	[beat]	instance/beat.go:990	Build info	{"system_info": {"build": {"commit": "aacf9ecd9c494aa0908f61fbca82c906b16562a8", "libbeat": "7.10.2", "time": "2025-10-17T12:06:00.000Z", "version": "7.10.2"}}}
+wazuh.manager-1    | 2026-12-12T13:37:48.530Z	INFO	[beat]	instance/beat.go:993	Go runtime info	{"system_info": {"go": {"os":"linux","arch":"arm64","max_procs":4,"version":"go1.14.12"}}}
+wazuh.manager-1    | 2026-12-12T13:37:48.531Z	INFO	[beat]	instance/beat.go:997	Host info	{"system_info": {"host": {"architecture":"aarch64","boot_time":"2026-12-12T13:24:27Z","containerized":false,"name":"wazuh.manager","ip":["127.0.0.1/8","::1/128","172.18.0.3/16"],"kernel_version":"6.8.0-155-generic","mac":["22:0d:0b:7c:0a:11"],"os":{"family":"redhat","platform":"amzn","name":"Amazon Linux","version":"2023","major":2023,"minor":12,"patch":20260918},"timezone":"UTC","timezone_offset_sec":0}}}
+wazuh.indexer-1    | [2026-12-12T13:37:46,423][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-networks-wazuh.manager_template] for index patterns [wazuh-states-inventory-networks*]
+wazuh.indexer-1    | [2026-12-12T13:37:46,467][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template--lxycpiktyqasdfkgm5sxa/OV1ftA3wTr6e5FtC9eg1XQ]
+wazuh.indexer-1    | [2026-12-12T13:37:46,476][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-processes-wazuh.manager_template] for index patterns [wazuh-states-inventory-processes*]
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.manager-1    | 2026-12-12T13:37:48.531Z	INFO	[beat]	instance/beat.go:1026	Process info	{"system_info": {"process": {"capabilities": {"inheritable":null,"permitted":["chown","dac_override","fowner","fsetid","kill","setgid","setuid","setpcap","net_bind_service","net_raw","sys_chroot","mknod","audit_write","setfcap"],"effective":["chown","dac_override","fowner","fsetid","kill","setgid","setuid","setpcap","net_bind_service","net_raw","sys_chroot","mknod","audit_write","setfcap"],"bounding":["chown","dac_override","fowner","fsetid","kill","setgid","setuid","setpcap","net_bind_service","net_raw","sys_chroot","mknod","audit_write","setfcap"],"ambient":null}, "cwd": "/run/s6/services/filebeat", "exe": "/usr/share/filebeat/bin/filebeat", "name": "filebeat", "pid": 2201, "ppid": 2197, "seccomp": {"mode":"filter","no_new_privs":false}, "start_time": "2026-12-12T13:37:47.660Z"}}}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:40Z","tags":["info","dynamic-config-service"],"pid":54,"message":"initiating start()"}
+wazuh.manager-1    | 2026-12-12T13:37:48.531Z	INFO	instance/beat.go:299	Setup Beat: filebeat; Version: 7.10.2
+wazuh.indexer-1    | [2026-12-12T13:37:46,534][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-zj6l2sb8t7wg56vtgmobna/6UExzbYYRMqUXfq04WZeLA]
+wazuh.manager-1    | 2026-12-12T13:37:48.532Z	INFO	eslegclient/connection.go:99	elasticsearch url: https://wazuh.indexer:9200
+wazuh.manager-1    | 2026-12-12T13:37:48.532Z	INFO	[publisher]	pipeline/module.go:113	Beat name: wazuh.manager
+wazuh.manager-1    | 2026-12-12T13:37:48.534Z	INFO	beater/filebeat.go:117	Enabled modules/filesets: wazuh (alerts),  ()
+wazuh.indexer-1    | [2026-12-12T13:37:46,537][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-hotfixes-wazuh.manager_template] for index patterns [wazuh-states-inventory-hotfixes*]
+wazuh.manager-1    | 2026-12-12T13:37:48.534Z	INFO	instance/beat.go:455	filebeat start running.
+wazuh.indexer-1    | [2026-12-12T13:37:46,563][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-auilo1j6rugtjpq6-tlqhg/QqlxrVwmSYKt7rTeXEUz7A]
+wazuh.manager-1    | 2026-12-12T13:37:48.535Z	INFO	memlog/store.go:119	Loading data file of '/var/lib/filebeat/registry/filebeat' succeeded. Active transaction id=0
+wazuh.indexer-1    | [2026-12-12T13:37:46,565][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-users-wazuh.manager_template] for index patterns [wazuh-states-inventory-users*]
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:41Z","tags":["info","dynamic-config-service"],"pid":54,"message":"finished start()"}
+wazuh.indexer-1    | [2026-12-12T13:37:46,598][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-55gshafpt1iyklivjc6twg/we-b7t8XT8CwY9QYhloGXQ]
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:41Z","tags":["info","savedobjects-service"],"pid":54,"message":"Waiting until all OpenSearch nodes are compatible with OpenSearch Dashboards before starting saved objects migrations..."}
+wazuh.manager-1    | 2026-12-12T13:37:48.536Z	INFO	memlog/store.go:124	Finished loading transaction log file for '/var/lib/filebeat/registry/filebeat'. Active transaction id=185
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:41Z","tags":["error","opensearch","data"],"pid":54,"message":"[ConnectionError]: connect ECONNREFUSED 172.18.0.2:9200"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:41Z","tags":["error","savedobjects-service"],"pid":54,"message":"Unable to retrieve version information from OpenSearch nodes."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:43Z","tags":["error","opensearch","data"],"pid":54,"message":"[ConnectionError]: connect ECONNREFUSED 172.18.0.2:9200"}
+wazuh.indexer-1    | [2026-12-12T13:37:46,607][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-groups-wazuh.manager_template] for index patterns [wazuh-states-inventory-groups*]
+wazuh.manager-1    | 2026-12-12T13:37:48.537Z	INFO	[registrar]	registrar/registrar.go:109	States Loaded from registrar: 1
+wazuh.indexer-1    | [2026-12-12T13:37:46,637][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-hyltolm0t8wifydari9ajw/bEA_6wQKRhKUbtkVme_zyQ]
+wazuh.manager-1    | 2026-12-12T13:37:48.537Z	INFO	[crawler]	beater/crawler.go:71	Loading Inputs: 1
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:46Z","tags":["info","savedobjects-service"],"pid":54,"message":"Starting saved objects migrations"}
+wazuh.manager-1    | 2026-12-12T13:37:48.537Z	INFO	log/input.go:157	Configured paths: [/var/ossec/logs/alerts/alerts.json]
+wazuh.manager-1    | 2026-12-12T13:37:48.537Z	INFO	[crawler]	beater/crawler.go:141	Starting input (ID: 9132358592892857476)
+wazuh.indexer-1    | [2026-12-12T13:37:46,641][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-browser-extensions-wazuh.manager_template] for index patterns [wazuh-states-inventory-browser-extensions*]
+wazuh.manager-1    | 2026-12-12T13:37:48.537Z	INFO	[crawler]	beater/crawler.go:108	Loading and starting Inputs completed. Enabled inputs: 1
+wazuh.indexer-1    | [2026-12-12T13:37:46,659][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-s6qj70txqoeshfvx16qkmq/trph3lMdTcOurouBG2l7Hg]
+wazuh.manager-1    | 2026-12-12T13:37:48.537Z	INFO	log/harvester.go:302	Harvester started for file: /var/ossec/logs/alerts/alerts.json
+wazuh.indexer-1    | [2026-12-12T13:37:46,661][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] updating index template [wazuh-states-inventory-services-wazuh.manager_template] for index patterns [wazuh-states-inventory-services*]
+wazuh.manager-1    | 2026-12-12T13:37:49.538Z	INFO	[publisher_pipeline_output]	pipeline/output.go:143	Connecting to backoff(elasticsearch(https://wazuh.indexer:9200))
+wazuh.indexer-1    | [2026-12-12T13:37:46,764][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[Iq2QX12ZS8eJ6SHJcTuT8A/ddlWuFC-QJ-ZDKNP9rssoQ]
+wazuh.manager-1    | 2026-12-12T13:37:49.538Z	INFO	[publisher]	pipeline/retry.go:219	retryer: send unwait signal to consumer
+wazuh.indexer-1    | [2026-12-12T13:37:46,785][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[_v-kB89STTyV69MlFeFGKw/fVDFVc4mSie-KBGAxd_wug]
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:46Z","tags":["warning","cross-compatibility-service"],"pid":54,"message":"Starting cross compatibility service"}
+wazuh.indexer-1    | [2026-12-12T13:37:47,111][INFO ][o.o.c.m.MetadataUpdateSettingsService] [wazuh.indexer] updating number_of_replicas to [0] for indices [wazuh-monitoring-2026.50w]
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:46Z","tags":["info","plugins-system"],"pid":54,"message":"Starting [51] plugins: [usageCollection,opensearchDashboardsUsageCollection,opensearchDashboardsLegacy,mapsLegacy,share,opensearchUiShared,legacyExport,embeddable,expressions,data,savedObjects,queryEnhancements,home,dashboard,visualizations,visTypeVega,visTypeTimeline,visTypeTable,visTypeMarkdown,visBuilder,visAugmenter,tileMap,regionMap,inputControlVis,ganttChartDashboards,visualize,apmOss,management,indexPatternManagement,dataSourceManagement,reportsDashboards,indexManagementDashboards,customImportMapDashboards,anomalyDetectionDashboards,alertingDashboards,notificationsDashboards,console,advancedSettings,dataExplorer,charts,visTypeVislib,visTypeTimeseries,visTypeTagcloud,visTypeMetric,discover,savedObjectsManagement,securityDashboards,wazuhCore,wazuhCheckUpdates,wazuh,bfetch]"}
+wazuh.manager-1    | 2026-12-12T13:37:49.538Z	INFO	[publisher]	pipeline/retry.go:223	  done
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:46Z","tags":["info","plugins","wazuh","initialize"],"pid":54,"message":"dashboard index: .kibana"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:46Z","tags":["info","plugins","wazuh","initialize"],"pid":54,"message":"App revision: 02"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:46Z","tags":["info","plugins","wazuh","initialize"],"pid":54,"message":"Total RAM: 7792MB"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:46Z","tags":["info","plugins","wazuh","cron-scheduler"],"pid":54,"message":"Updated the wazuh-statistics template"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:46Z","tags":["info","plugins","wazuh","monitoring"],"pid":54,"message":"Updated the wazuh-agent template"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:46Z","tags":["listening","info"],"pid":54,"message":"Server running at https://0.0.0.0:5601"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:46Z","tags":["info","http","server","OpenSearchDashboards"],"pid":54,"message":"http server running at https://0.0.0.0:5601"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:47Z","tags":["info","plugins","wazuh","monitoring"],"pid":54,"message":"Settings added to wazuh-monitoring-2026.50w index"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T13:37:47Z","tags":["info","plugins","wazuh","monitoring"],"pid":54,"message":"Bulk data to index wazuh-monitoring-2026.50w for 1 agents completed"}
+wazuh.dashboard-1  | {"type":"response","@timestamp":"2026-12-12T13:37:47Z","tags":[],"pid":54,"method":"get","statusCode":200,"req":{"url":"/app/login","method":"get","headers":{"host":"localhost","user-agent":"curl/8.5.0","accept":"*/*"},"remoteAddress":"172.18.0.1","userAgent":"curl/8.5.0"},"res":{"statusCode":200,"responseTime":22,"contentLength":9},"message":"GET /app/login 200 22ms - 9.0B"}
+wazuh.indexer-1    | [2026-12-12T13:37:47,126][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-monitoring-2026.50w/09cMTMgrS_K_NCv1ZHC5wA]
+wazuh.indexer-1    | [2026-12-12T13:37:47,129][INFO ][o.o.c.m.MetadataMappingService] [wazuh.indexer] [wazuh-monitoring-2026.50w/09cMTMgrS_K_NCv1ZHC5wA] update_mapping [_doc]
+wazuh.indexer-1    | [2026-12-12T13:37:49,581][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[X-B7aWreTlGjkIwOW2cJgg/fNpNc9uZS-SE6YTlYvI15g]
+wazuh.indexer-1    | [2026-12-12T13:37:49,592][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] adding template [wazuh] for index patterns [wazuh-alerts-4.x-*, wazuh-archives-4.x-*]
+wazuh.indexer-1    | [2026-12-12T13:37:54,352][INFO ][o.o.m.a.MLModelAutoReDeployer] [wazuh.indexer] Index not found, not performing auto reloading!
+wazuh.indexer-1    | [2026-12-12T13:37:54,353][INFO ][o.o.m.c.MLCommonsClusterManagerEventListener] [wazuh.indexer] Starting ML sync up job...
+wazuh.indexer-1    | [2026-12-12T13:38:04,368][INFO ][o.o.m.c.MLSyncUpCron     ] [wazuh.indexer] ML configuration already initialized, no action needed
+wazuh.indexer-1    | [2026-12-12T13:38:44,336][INFO ][o.o.i.i.ManagedIndexCoordinator] [wazuh.indexer] Performing move cluster state metadata.
+wazuh.indexer-1    | [2026-12-12T13:38:44,336][INFO ][o.o.i.i.MetadataService  ] [wazuh.indexer] ISM config index not exist, so we cancel the metadata migration job.
+wazuh.manager-1    | 2026-12-12T13:37:49.558Z	INFO	[esclientleg]	eslegclient/connection.go:314	Attempting to connect to Elasticsearch version 7.10.2
+wazuh.manager-1    | 2026-12-12T13:37:49.561Z	INFO	[esclientleg]	eslegclient/connection.go:314	Attempting to connect to Elasticsearch version 7.10.2
+wazuh.manager-1    | 2026-12-12T13:37:49.565Z	INFO	template/load.go:183	Existing template will be overwritten, as overwrite is enabled.
+wazuh.manager-1    | 2026-12-12T13:37:49.566Z	INFO	template/load.go:117	Try loading template wazuh to Elasticsearch
+wazuh.manager-1    | 2026-12-12T13:37:49.616Z	INFO	template/load.go:109	template with name 'wazuh' loaded.
+wazuh.manager-1    | 2026-12-12T13:37:49.616Z	INFO	[index-management]	idxmgmt/std.go:298	Loaded index template.
+wazuh.manager-1    | 2026-12-12T13:37:49.620Z	INFO	[publisher_pipeline_output]	pipeline/output.go:151	Connection to backoff(elasticsearch(https://wazuh.indexer:9200)) established
+wazuh.manager-1    | 2026/12/12 13:37:50 sca: INFO: Evaluation finished for policy '/var/ossec/ruleset/sca/cis_amazon_linux_2023.yml'
+wazuh.manager-1    | 2026/12/12 13:37:50 sca: INFO: Security Configuration Assessment scan finished. Duration: 5 seconds.
+wazuh.manager-1    | 2026/12/12 13:37:58 wazuh-syscheckd: INFO: netstat not available. Skipping port check.
+wazuh.manager-1    | 2026/12/12 13:38:03 rootcheck: INFO: Ending rootcheck scan.
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker compose logs --since 60s 2>&1 | grep -ciE "error|ECONNREFUSED"
+1
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo df -h
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           780M  1.2M  778M   1% /run
+efivarfs        256K  3.6K  253K   2% /sys/firmware/efi/efivars
+/dev/sda1        48G   19G   29G  40% /
+tmpfs           3.9G     0  3.9G   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+/dev/sda16      891M  114M  715M  14% /boot
+/dev/sda15       98M  6.4M   92M   7% /boot/efi
+overlay          48G   19G   29G  40% /var/lib/docker/rootfs/overlayfs/d6b52fa135d540845b81a5f4605fa1d0e58d72633d85f37086acfbbacd636154
+overlay          48G   19G   29G  40% /var/lib/docker/rootfs/overlayfs/6949d2f84bf8aa3a45e09580d29f8bcd7ddef320ff2dc4e619230a9c080cd37e
+overlay          48G   19G   29G  40% /var/lib/docker/rootfs/overlayfs/e1d93a3b149d31b0fd34aab021fd3baa180e61124bf7a8ad4e794d6ba4159333
+tmpfs           780M   12K  780M   1% /run/user/1000
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       2.4Gi       1.9Gi       5.1Mi       3.5Gi       5.2Gi
+Swap:             0B          0B          0B
+
+student@wazuh-srv:~/wazuh-docker/single-node$ uptime
+ 14:38:45 up 14 min,  1 user,  load average: 0.30, 0.28, 0.20
+

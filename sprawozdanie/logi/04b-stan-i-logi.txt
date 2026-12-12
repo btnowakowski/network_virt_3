@@ -1,0 +1,162 @@
+student@wazuh-srv:~$ cd wazuh-docker/single-node
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker compose ps
+NAME                            IMAGE                          COMMAND                  SERVICE           CREATED          STATUS          PORTS
+single-node-wazuh.dashboard-1   wazuh/wazuh-dashboard:4.14.8   "/entrypoint.sh"         wazuh.dashboard   18 seconds ago   Up 17 seconds   443/tcp, 0.0.0.0:443->5601/tcp, [::]:443->5601/tcp
+single-node-wazuh.indexer-1     wazuh/wazuh-indexer:4.14.8     "/entrypoint.sh open…"   wazuh.indexer     19 seconds ago   Up 17 seconds   0.0.0.0:9200->9200/tcp, [::]:9200->9200/tcp
+single-node-wazuh.manager-1     wazuh/wazuh-manager:4.14.8     "/init"                  wazuh.manager     19 seconds ago   Up 17 seconds   0.0.0.0:1514-1515->1514-1515/tcp, [::]:1514-1515->1514-1515/tcp, 0.0.0.0:514->514/udp, [::]:514->514/udp, 0.0.0.0:55000->55000/tcp, [::]:55000->55000/tcp, 1516/tcp
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker compose logs --tail=50 wazuh.manager
+wazuh.manager-1  | [cont-init.d] 2-manager: exited 0.
+wazuh.manager-1  | [cont-init.d] done.
+wazuh.manager-1  | [services.d] starting services
+wazuh.manager-1  | starting Filebeat
+wazuh.manager-1  | 2026/12/12 12:38:57 wazuh-modulesd:router: INFO: Starting router module.
+wazuh.manager-1  | 2026/12/12 12:38:57 wazuh-modulesd:vulnerability-scanner: INFO: Starting vulnerability_scanner module.
+wazuh.manager-1  | 2026/12/12 12:38:57 wazuh-modulesd:syscollector: INFO: Module started.
+wazuh.manager-1  | 2026/12/12 12:38:57 wazuh-modulesd:syscollector: INFO: Starting evaluation.
+wazuh.manager-1  | 2026/12/12 12:38:57 sca: INFO: Starting evaluation of policy: '/var/ossec/ruleset/sca/cis_amazon_linux_2023.yml'
+wazuh.manager-1  | 2026/12/12 12:38:57 wazuh-modulesd:syscollector: INFO: Evaluation finished.
+wazuh.manager-1  | 2026/12/12 12:38:57 wazuh-modulesd:vulnerability-scanner: INFO: Starting database file decompression.
+wazuh.manager-1  | 2026/12/12 12:38:59 logger-helper: INFO: InventoryHarvesterFacade module started.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-vulnerabilities-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-packages-wazuh.manager.
+wazuh.manager-1  | [services.d] done.
+wazuh.manager-1  | 2026-12-12T12:38:59.253Z	INFO	instance/beat.go:645	Home path: [/usr/share/filebeat] Config path: [/etc/filebeat] Data path: [/var/lib/filebeat] Logs path: [/var/log/filebeat]
+wazuh.manager-1  | 2026-12-12T12:38:59.257Z	INFO	instance/beat.go:653	Beat ID: c12c79ec-eaf3-4a2b-877f-6c87a706f58f
+wazuh.manager-1  | 2026-12-12T12:38:59.257Z	WARN	[seccomp]	seccomp/seccomp.go:119	Syscall filter could not be installederrorfailed to assemble policy: unsupported arch: arm64seccomp_filter{true tsync {allow [{[rseq] allow <nil>}] <nil>}}
+wazuh.manager-1  | 2026-12-12T12:38:59.257Z	INFO	[beat]	instance/beat.go:981	Beat info	{"system_info": {"beat": {"path": {"config": "/etc/filebeat", "data": "/var/lib/filebeat", "home": "/usr/share/filebeat", "logs": "/var/log/filebeat"}, "type": "filebeat", "uuid": "c12c79ec-eaf3-4a2b-877f-6c87a706f58f"}}}
+wazuh.manager-1  | 2026-12-12T12:38:59.257Z	INFO	[beat]	instance/beat.go:990	Build info	{"system_info": {"build": {"commit": "aacf9ecd9c494aa0908f61fbca82c906b16562a8", "libbeat": "7.10.2", "time": "2025-10-17T12:06:00.000Z", "version": "7.10.2"}}}
+wazuh.manager-1  | 2026-12-12T12:38:59.257Z	INFO	[beat]	instance/beat.go:993	Go runtime info	{"system_info": {"go": {"os":"linux","arch":"arm64","max_procs":4,"version":"go1.14.12"}}}
+wazuh.manager-1  | 2026-12-12T12:38:59.258Z	INFO	[beat]	instance/beat.go:997	Host info	{"system_info": {"host": {"architecture":"aarch64","boot_time":"2026-12-12T12:33:41Z","containerized":false,"name":"wazuh.manager","ip":["127.0.0.1/8","::1/128","172.18.0.3/16"],"kernel_version":"6.8.0-147-generic","mac":["de:b3:35:42:f8:db"],"os":{"family":"redhat","platform":"amzn","name":"Amazon Linux","version":"2023","major":2023,"minor":12,"patch":20260918},"timezone":"UTC","timezone_offset_sec":0}}}
+wazuh.manager-1  | 2026-12-12T12:38:59.260Z	INFO	[beat]	instance/beat.go:1026	Process info	{"system_info": {"process": {"capabilities": {"inheritable":null,"permitted":["chown","dac_override","fowner","fsetid","kill","setgid","setuid","setpcap","net_bind_service","net_raw","sys_chroot","mknod","audit_write","setfcap"],"effective":["chown","dac_override","fowner","fsetid","kill","setgid","setuid","setpcap","net_bind_service","net_raw","sys_chroot","mknod","audit_write","setfcap"],"bounding":["chown","dac_override","fowner","fsetid","kill","setgid","setuid","setpcap","net_bind_service","net_raw","sys_chroot","mknod","audit_write","setfcap"],"ambient":null}, "cwd": "/run/s6/services/filebeat", "exe": "/usr/share/filebeat/bin/filebeat", "name": "filebeat", "pid": 1932, "ppid": 1929, "seccomp": {"mode":"filter","no_new_privs":false}, "start_time": "2026-12-12T12:38:58.220Z"}}}
+wazuh.manager-1  | 2026-12-12T12:38:59.260Z	INFO	instance/beat.go:299	Setup Beat: filebeat; Version: 7.10.2
+wazuh.manager-1  | 2026-12-12T12:38:59.260Z	INFO	eslegclient/connection.go:99	elasticsearch url: https://wazuh.indexer:9200
+wazuh.manager-1  | 2026-12-12T12:38:59.261Z	INFO	[publisher]	pipeline/module.go:113	Beat name: wazuh.manager
+wazuh.manager-1  | 2026-12-12T12:38:59.261Z	INFO	beater/filebeat.go:117	Enabled modules/filesets: wazuh (alerts),  ()
+wazuh.manager-1  | 2026-12-12T12:38:59.262Z	INFO	instance/beat.go:455	filebeat start running.
+wazuh.manager-1  | 2026-12-12T12:38:59.265Z	INFO	memlog/store.go:119	Loading data file of '/var/lib/filebeat/registry/filebeat' succeeded. Active transaction id=0
+wazuh.manager-1  | 2026-12-12T12:38:59.265Z	INFO	memlog/store.go:124	Finished loading transaction log file for '/var/lib/filebeat/registry/filebeat'. Active transaction id=0
+wazuh.manager-1  | 2026-12-12T12:38:59.265Z	INFO	[registrar]	registrar/registrar.go:109	States Loaded from registrar: 0
+wazuh.manager-1  | 2026-12-12T12:38:59.265Z	INFO	[crawler]	beater/crawler.go:71	Loading Inputs: 1
+wazuh.manager-1  | 2026-12-12T12:38:59.265Z	INFO	log/input.go:157	Configured paths: [/var/ossec/logs/alerts/alerts.json]
+wazuh.manager-1  | 2026-12-12T12:38:59.265Z	INFO	[crawler]	beater/crawler.go:141	Starting input (ID: 9132358592892857476)
+wazuh.manager-1  | 2026-12-12T12:38:59.265Z	INFO	[crawler]	beater/crawler.go:108	Loading and starting Inputs completed. Enabled inputs: 1
+wazuh.manager-1  | 2026-12-12T12:38:59.267Z	INFO	log/harvester.go:302	Harvester started for file: /var/ossec/logs/alerts/alerts.json
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-system-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-hotfixes-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-processes-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-ports-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-hardware-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-protocols-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-networks-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-users-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-groups-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-browser-extensions-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-interfaces-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:38:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-services-wazuh.manager.
+wazuh.manager-1  | 2026/12/12 12:39:03 sca: INFO: Evaluation finished for policy '/var/ossec/ruleset/sca/cis_amazon_linux_2023.yml'
+wazuh.manager-1  | 2026/12/12 12:39:03 sca: INFO: Security Configuration Assessment scan finished. Duration: 6 seconds.
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker compose logs --tail=50 wazuh.indexer
+wazuh.indexer-1  | [2026-12-12T12:38:59,163][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-rrtt-xtcqi2cj2wztmrj0g/oFWkcUiqRUq36xvB9BycPw]
+wazuh.indexer-1  | [2026-12-12T12:38:59,168][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] adding index template [wazuh-states-inventory-networks-wazuh.manager_template] for index patterns [wazuh-states-inventory-networks*]
+wazuh.indexer-1  | [2026-12-12T12:38:59,206][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-vkhodci8t-ahnghbtthuag/F4OoE11NSXGNMweSaf1qnQ]
+wazuh.indexer-1  | [2026-12-12T12:38:59,213][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] adding index template [wazuh-states-inventory-users-wazuh.manager_template] for index patterns [wazuh-states-inventory-users*]
+wazuh.indexer-1  | [2026-12-12T12:38:59,245][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-hardware-wazuh.manager/-PicUXxxS9yYfif7w8lzVg]
+wazuh.indexer-1  | [2026-12-12T12:38:59,256][INFO ][o.o.c.m.MetadataCreateIndexService] [wazuh.indexer] [wazuh-states-inventory-hardware-wazuh.manager] creating index, cause [api], templates [wazuh-states-inventory-hardware-wazuh.manager_template], shards [1]/[0]
+wazuh.indexer-1  | [2026-12-12T12:38:59,280][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-hardware-wazuh.manager/-PicUXxxS9yYfif7w8lzVg]
+wazuh.indexer-1  | [2026-12-12T12:38:59,295][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-dv-me-zxsxkwfoagrwifzg/7swI_zvKST66LaH36y0KEw]
+wazuh.indexer-1  | [2026-12-12T12:38:59,302][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] adding index template [wazuh-states-inventory-groups-wazuh.manager_template] for index patterns [wazuh-states-inventory-groups*]
+wazuh.indexer-1  | [2026-12-12T12:38:59,323][INFO ][o.o.c.r.a.AllocationService] [wazuh.indexer] Cluster health status changed from [YELLOW] to [GREEN] (reason: [shards started [[wazuh-states-inventory-processes-wazuh.manager][0], [wazuh-states-inventory-ports-wazuh.manager][0], [wazuh-states-inventory-hotfixes-wazuh.manager][0], [wazuh-states-inventory-hardware-wazuh.manager][0]]]).
+wazuh.indexer-1  | [2026-12-12T12:38:59,352][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-fij-b481q3-5o_4xp8v2jg/V5NfJDRNSvqmM96bT3_yGQ]
+wazuh.indexer-1  | [2026-12-12T12:38:59,359][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] adding index template [wazuh-states-inventory-browser-extensions-wazuh.manager_template] for index patterns [wazuh-states-inventory-browser-extensions*]
+wazuh.indexer-1  | [2026-12-12T12:38:59,389][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-protocols-wazuh.manager/8XO8pbvVRqK9gtRubYdXkg]
+wazuh.indexer-1  | [2026-12-12T12:38:59,392][INFO ][o.o.c.m.MetadataCreateIndexService] [wazuh.indexer] [wazuh-states-inventory-protocols-wazuh.manager] creating index, cause [api], templates [wazuh-states-inventory-protocols-wazuh.manager_template], shards [1]/[0]
+wazuh.indexer-1  | [2026-12-12T12:38:59,417][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-protocols-wazuh.manager/8XO8pbvVRqK9gtRubYdXkg]
+wazuh.indexer-1  | [2026-12-12T12:38:59,426][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-networks-wazuh.manager/bfYkcx64T9qHpUsMXbSWnA]
+wazuh.indexer-1  | [2026-12-12T12:38:59,429][INFO ][o.o.c.m.MetadataCreateIndexService] [wazuh.indexer] [wazuh-states-inventory-networks-wazuh.manager] creating index, cause [api], templates [wazuh-states-inventory-networks-wazuh.manager_template], shards [1]/[0]
+wazuh.indexer-1  | [2026-12-12T12:38:59,459][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-networks-wazuh.manager/bfYkcx64T9qHpUsMXbSWnA]
+wazuh.indexer-1  | [2026-12-12T12:38:59,476][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-users-wazuh.manager/ikAFwiALTlyORBmd6jh_yA]
+wazuh.indexer-1  | [2026-12-12T12:38:59,487][INFO ][o.o.c.m.MetadataCreateIndexService] [wazuh.indexer] [wazuh-states-inventory-users-wazuh.manager] creating index, cause [api], templates [wazuh-states-inventory-users-wazuh.manager_template], shards [1]/[0]
+wazuh.indexer-1  | [2026-12-12T12:38:59,511][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-users-wazuh.manager/ikAFwiALTlyORBmd6jh_yA]
+wazuh.indexer-1  | [2026-12-12T12:38:59,525][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-browser-extensions-wazuh.manager/B9nYUB-9R1iCYkET5xJiSw]
+wazuh.indexer-1  | [2026-12-12T12:38:59,529][INFO ][o.o.c.m.MetadataCreateIndexService] [wazuh.indexer] [wazuh-states-inventory-browser-extensions-wazuh.manager] creating index, cause [api], templates [wazuh-states-inventory-browser-extensions-wazuh.manager_template], shards [1]/[0]
+wazuh.indexer-1  | [2026-12-12T12:38:59,562][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-browser-extensions-wazuh.manager/B9nYUB-9R1iCYkET5xJiSw]
+wazuh.indexer-1  | [2026-12-12T12:38:59,623][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-groups-wazuh.manager/iS8CKaqLShibCmdAK_263Q]
+wazuh.indexer-1  | [2026-12-12T12:38:59,626][INFO ][o.o.c.m.MetadataCreateIndexService] [wazuh.indexer] [wazuh-states-inventory-groups-wazuh.manager] creating index, cause [api], templates [wazuh-states-inventory-groups-wazuh.manager_template], shards [1]/[0]
+wazuh.indexer-1  | [2026-12-12T12:38:59,648][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-groups-wazuh.manager/iS8CKaqLShibCmdAK_263Q]
+wazuh.indexer-1  | [2026-12-12T12:38:59,659][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-interfaces-wazuh.manager/odXJqCBPTT-0TfEx6UuVRg]
+wazuh.indexer-1  | [2026-12-12T12:38:59,663][INFO ][o.o.c.m.MetadataCreateIndexService] [wazuh.indexer] [wazuh-states-inventory-interfaces-wazuh.manager] creating index, cause [api], templates [wazuh-states-inventory-interfaces-wazuh.manager_template], shards [1]/[0]
+wazuh.indexer-1  | [2026-12-12T12:38:59,680][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-interfaces-wazuh.manager/odXJqCBPTT-0TfEx6UuVRg]
+wazuh.indexer-1  | [2026-12-12T12:38:59,693][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[validate-template-jiftc4rbq9ecxjql5-l_5g/SxEfUSFBQSih1tmiLJQt7w]
+wazuh.indexer-1  | [2026-12-12T12:38:59,696][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] adding index template [wazuh-states-inventory-services-wazuh.manager_template] for index patterns [wazuh-states-inventory-services*]
+wazuh.indexer-1  | [2026-12-12T12:38:59,717][INFO ][o.o.c.r.a.AllocationService] [wazuh.indexer] Cluster health status changed from [YELLOW] to [GREEN] (reason: [shards started [[wazuh-states-inventory-browser-extensions-wazuh.manager][0], [wazuh-states-inventory-groups-wazuh.manager][0], [wazuh-states-inventory-interfaces-wazuh.manager][0]]]).
+wazuh.indexer-1  | [2026-12-12T12:38:59,739][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[.kibana_1/TcGMSAKxQKi7bcJxC0h14Q]
+wazuh.indexer-1  | [2026-12-12T12:38:59,745][INFO ][o.o.c.m.MetadataCreateIndexService] [wazuh.indexer] [.kibana_1] creating index, cause [api], templates [], shards [1]/[1]
+wazuh.indexer-1  | [2026-12-12T12:38:59,747][INFO ][o.o.c.r.a.AllocationService] [wazuh.indexer] updating number_of_replicas to [0] for indices [.kibana_1]
+wazuh.indexer-1  | [2026-12-12T12:38:59,770][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[.kibana_1/TcGMSAKxQKi7bcJxC0h14Q]
+wazuh.indexer-1  | [2026-12-12T12:38:59,785][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-services-wazuh.manager/cxKVxqMURTaZLbSS2BF6pg]
+wazuh.indexer-1  | [2026-12-12T12:38:59,791][INFO ][o.o.c.m.MetadataCreateIndexService] [wazuh.indexer] [wazuh-states-inventory-services-wazuh.manager] creating index, cause [api], templates [wazuh-states-inventory-services-wazuh.manager_template], shards [1]/[0]
+wazuh.indexer-1  | [2026-12-12T12:38:59,813][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-states-inventory-services-wazuh.manager/cxKVxqMURTaZLbSS2BF6pg]
+wazuh.indexer-1  | [2026-12-12T12:38:59,846][INFO ][o.o.c.r.a.AllocationService] [wazuh.indexer] Cluster health status changed from [YELLOW] to [GREEN] (reason: [shards started [[wazuh-states-inventory-services-wazuh.manager][0]]]).
+wazuh.indexer-1  | [2026-12-12T12:38:59,986][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[2cfBApPdTEe9oaQCEWe_JA/Mxq3ygEZS5Ot8g01XANQpw]
+wazuh.indexer-1  | [2026-12-12T12:39:00,002][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] adding template [wazuh-statistics] for index patterns [wazuh-statistics-*]
+wazuh.indexer-1  | [2026-12-12T12:39:00,051][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[bfs2OejlQSiehg70c_7MVQ/CmLTFpRPTYWLoeervVj2_A]
+wazuh.indexer-1  | [2026-12-12T12:39:00,057][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh.indexer] adding template [wazuh-agent] for index patterns [wazuh-monitoring-*]
+wazuh.indexer-1  | [2026-12-12T12:39:00,473][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-monitoring-2026.50w/09cMTMgrS_K_NCv1ZHC5wA]
+wazuh.indexer-1  | [2026-12-12T12:39:00,477][INFO ][o.o.c.m.MetadataCreateIndexService] [wazuh.indexer] [wazuh-monitoring-2026.50w] creating index, cause [api], templates [wazuh-agent], shards [1]/[0]
+wazuh.indexer-1  | [2026-12-12T12:39:00,492][INFO ][o.o.p.PluginsService     ] [wazuh.indexer] PluginService:onIndexModule index:[wazuh-monitoring-2026.50w/09cMTMgrS_K_NCv1ZHC5wA]
+wazuh.indexer-1  | [2026-12-12T12:39:00,512][INFO ][o.o.c.r.a.AllocationService] [wazuh.indexer] Cluster health status changed from [YELLOW] to [GREEN] (reason: [shards started [[wazuh-monitoring-2026.50w][0]]]).
+wazuh.indexer-1  | [2026-12-12T12:39:00,540][INFO ][o.o.c.m.MetadataUpdateSettingsService] [wazuh.indexer] updating number_of_replicas to [0] for indices [wazuh-monitoring-2026.50w]
+
+student@wazuh-srv:~/wazuh-docker/single-node$ sudo docker compose logs --tail=50 wazuh.dashboard
+wazuh.dashboard-1  | Created OpenSearch Dashboards keystore in /usr/share/wazuh-dashboard/config/opensearch_dashboards.keystore
+wazuh.dashboard-1  | Wazuh APP already configured
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["info","plugins-service"],"pid":54,"message":"Plugin \"applicationConfig\" is disabled."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["info","plugins-service"],"pid":54,"message":"Plugin \"cspHandler\" is disabled."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["info","plugins-service"],"pid":54,"message":"Plugin \"dataSource\" is disabled."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["info","plugins-service"],"pid":54,"message":"Plugin \"visTypeXy\" is disabled."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["info","plugins-service"],"pid":54,"message":"Plugin \"workspace\" is disabled."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["warning","config","deprecation"],"pid":54,"message":"\"opensearch.requestHeadersWhitelist\" is deprecated and has been replaced by \"opensearch.requestHeadersAllowlist\""}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["info","dynamic-config-service"],"pid":54,"message":"registering middleware to inject context to AsyncLocalStorage"}
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["info","plugins-system"],"pid":54,"message":"Setting up [51] plugins: [usageCollection,opensearchDashboardsUsageCollection,opensearchDashboardsLegacy,mapsLegacy,share,opensearchUiShared,legacyExport,embeddable,expressions,data,savedObjects,queryEnhancements,home,dashboard,visualizations,visTypeVega,visTypeTimeline,visTypeTable,visTypeMarkdown,visBuilder,visAugmenter,tileMap,regionMap,inputControlVis,ganttChartDashboards,visualize,apmOss,management,indexPatternManagement,dataSourceManagement,reportsDashboards,indexManagementDashboards,customImportMapDashboards,anomalyDetectionDashboards,alertingDashboards,notificationsDashboards,console,advancedSettings,dataExplorer,charts,visTypeVislib,visTypeTimeseries,visTypeTagcloud,visTypeMetric,discover,savedObjectsManagement,securityDashboards,wazuhCore,wazuhCheckUpdates,wazuh,bfetch]"}
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["info","plugins","queryEnhancements"],"pid":54,"message":"queryEnhancements: Setup complete"}
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please use options.freeSocketTimeout instead
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["info","dynamic-config-service"],"pid":54,"message":"initiating start()"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["info","dynamic-config-service"],"pid":54,"message":"finished start()"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["info","savedobjects-service"],"pid":54,"message":"Waiting until all OpenSearch nodes are compatible with OpenSearch Dashboards before starting saved objects migrations..."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["error","opensearch","data"],"pid":54,"message":"[ConnectionError]: connect ECONNREFUSED 172.18.0.2:9200"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:51Z","tags":["error","savedobjects-service"],"pid":54,"message":"Unable to retrieve version information from OpenSearch nodes."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:54Z","tags":["error","opensearch","data"],"pid":54,"message":"[ConnectionError]: connect ECONNREFUSED 172.18.0.2:9200"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:56Z","tags":["error","opensearch","data"],"pid":54,"message":"[ResponseError]: Response Error"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:59Z","tags":["info","savedobjects-service"],"pid":54,"message":"Starting saved objects migrations"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:59Z","tags":["info","savedobjects-service"],"pid":54,"message":"Creating index .kibana_1."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:59Z","tags":["info","savedobjects-service"],"pid":54,"message":"Pointing alias .kibana to .kibana_1."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:59Z","tags":["info","savedobjects-service"],"pid":54,"message":"Finished in 280ms."}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:59Z","tags":["warning","cross-compatibility-service"],"pid":54,"message":"Starting cross compatibility service"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:59Z","tags":["info","plugins-system"],"pid":54,"message":"Starting [51] plugins: [usageCollection,opensearchDashboardsUsageCollection,opensearchDashboardsLegacy,mapsLegacy,share,opensearchUiShared,legacyExport,embeddable,expressions,data,savedObjects,queryEnhancements,home,dashboard,visualizations,visTypeVega,visTypeTimeline,visTypeTable,visTypeMarkdown,visBuilder,visAugmenter,tileMap,regionMap,inputControlVis,ganttChartDashboards,visualize,apmOss,management,indexPatternManagement,dataSourceManagement,reportsDashboards,indexManagementDashboards,customImportMapDashboards,anomalyDetectionDashboards,alertingDashboards,notificationsDashboards,console,advancedSettings,dataExplorer,charts,visTypeVislib,visTypeTimeseries,visTypeTagcloud,visTypeMetric,discover,savedObjectsManagement,securityDashboards,wazuhCore,wazuhCheckUpdates,wazuh,bfetch]"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:59Z","tags":["info","plugins","wazuh","initialize"],"pid":54,"message":"dashboard index: .kibana"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:59Z","tags":["info","plugins","wazuh","initialize"],"pid":54,"message":"App revision: 02"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:59Z","tags":["info","plugins","wazuh","initialize"],"pid":54,"message":"Total RAM: 7792MB"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:59Z","tags":["error","opensearch","data"],"pid":54,"message":"[ResponseError]: Response Error"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:38:59Z","tags":["error","opensearch","data"],"pid":54,"message":"[ResponseError]: Response Error"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:39:00Z","tags":["info","plugins","wazuh","cron-scheduler"],"pid":54,"message":"Updated the wazuh-statistics template"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:39:00Z","tags":["listening","info"],"pid":54,"message":"Server running at https://0.0.0.0:5601"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:39:00Z","tags":["info","http","server","OpenSearchDashboards"],"pid":54,"message":"http server running at https://0.0.0.0:5601"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:39:00Z","tags":["info","plugins","wazuh","monitoring"],"pid":54,"message":"Updated the wazuh-agent template"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:39:00Z","tags":["info","plugins","wazuh","monitoring"],"pid":54,"message":"wazuh-monitoring-2026.50w index created"}
+wazuh.dashboard-1  | {"type":"log","@timestamp":"2026-12-12T12:39:00Z","tags":["info","plugins","wazuh","monitoring"],"pid":54,"message":"Settings added to wazuh-monitoring-2026.50w index"}
+wazuh.dashboard-1  | {"type":"response","@timestamp":"2026-12-12T12:39:03Z","tags":[],"pid":54,"method":"get","statusCode":200,"req":{"url":"/app/login","method":"get","headers":{"host":"127.0.0.1:8443","user-agent":"curl/8.7.1","accept":"*/*"},"remoteAddress":"10.0.2.2","userAgent":"curl/8.7.1"},"res":{"statusCode":200,"responseTime":23,"contentLength":9},"message":"GET /app/login 200 23ms - 9.0B"}
+

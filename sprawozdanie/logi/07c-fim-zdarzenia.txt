@@ -1,0 +1,12 @@
+student@agent01:~$ sudo touch /opt/wazuh-lab/test.txt
+
+student@agent01:~$ sleep 15; echo "zmiana" | sudo tee -a /opt/wazuh-lab/test.txt
+zmiana
+
+student@agent01:~$ sleep 15; sudo chmod 600 /opt/wazuh-lab/test.txt
+
+student@agent01:~$ sleep 15; sudo rm /opt/wazuh-lab/test.txt
+
+student@agent01:~$ date
+Sat Dec 12 14:34:14 CET 2026
+

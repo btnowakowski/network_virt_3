@@ -1,0 +1,35 @@
+name: Sprawozdanie PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sprawozdanie/**"
+      - "requirements.txt"
+      - ".github/workflows/sprawozdanie-pdf.yml"
+  workflow_dispatch:
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Zależności
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc fonts-liberation
+          pip install -r requirements.txt
+      - name: Sprawdzenie zrzutów
+        run: |
+          for f in $(grep -o 'zrzuty/[^)]*\.png' sprawozdanie/sprawozdanie.md | sort -u); do
+            test -f "sprawozdanie/$f" || { echo "Brak pliku sprawozdanie/$f w repozytorium"; exit 1; }
+          done
+      - name: Budowanie PDF
+        run: ./sprawozdanie/generuj-pdf.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sprawozdanie-pdf
+          path: sprawozdanie/sprawozdanie.pdf
