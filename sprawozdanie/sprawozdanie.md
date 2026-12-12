@@ -2,7 +2,7 @@
 title: "Wdrożenie systemu Wazuh w środowisku Docker na Ubuntu Server - sprawozdanie z ćwiczenia"
 author:
   - "Bartosz Nowakowski 141961"
-  # - "Imię Nazwisko"
+  - "test-test 123"
   # - "Imię Nazwisko"
 date: "12.12.2026"
 lang: pl
